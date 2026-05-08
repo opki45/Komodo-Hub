@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Komodo Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                </li>
+            </ul>
+            <a href="index.html" class="button" title="Log out of the admin panel" style="font-size:14px; padding:6px 16px;">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dash-body">
+
+        <!-- Sidebar -->
+        <aside class="dash-sidebar">
+            <div class="sidebar-title">Admin Portal</div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="showPanel('overview', this)" title="Admin overview and key metrics">
+                    <i class="uil uil-chart-bar"></i> Overview
+                </a>
+
+                <div class="sidebar-title" style="margin-top:8px;">Account Management</div>
+                <a href="#" onclick="showPanel('pending', this)" title="Review pending school and community registrations">
+                    <i class="uil uil-clock"></i> Pending Approvals
+                    <span class="sidebar-badge">3</span>
+                </a>
+                <a href="#" onclick="showPanel('schools', this)" title="Manage approved schools and their teachers">
+                    <i class="uil uil-university"></i> Schools &amp; Teachers
+                </a>
+                <a href="#" onclick="showPanel('communities', this)" title="Manage approved community organisations">
+                    <i class="uil uil-users-alt"></i> Community Orgs
+                </a>
+                <a href="#" onclick="showPanel('schooladmin', this)" title="School admin panel: register teachers, enrol students">
+                    <i class="uil uil-graduation-cap"></i> School Admin Panel
+                </a>
+
+                <div class="sidebar-title" style="margin-top:8px;">Communications</div>
+                <a href="#" onclick="showPanel('comms', this)" title="Send emails to schools and communities and view communication log">
+                    <i class="uil uil-envelope"></i> Communications
+                    <span class="sidebar-badge" style="background:#1565c0;">2</span>
+                </a>
+
+                <div class="sidebar-title" style="margin-top:8px;">Management</div>
+                <a href="#" onclick="showPanel('business', this)" title="Business dashboard — management access only">
+                    <i class="uil uil-graph-bar"></i> Business Dashboard
+                </a>
+            </nav>
+            <div class="sidebar-security">
+                You are logged in as a Komodo Hub System Administrator. All actions are logged for security and audit purposes.
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dash-main">
+
+            <div class="dash-header-bar">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p class="dash-welcome">System Administrator </p>
+                </div>
+                <div class="access-code-box" style="font-size:13px;" title="You have full superuser privileges on this account">
+                    🛡️<strong>Superuser Access</strong>
+                </div>
+            </div>
+
+            <!--OVERVIEW -->
+            <div class="dash-panel active" id="panel-overview">
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Pending Approvals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏫</div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Active Schools</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌱</div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Active Communities</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">347</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-value">94</div>
+                        <div class="stat-label">Library Items</div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3><i class="uil uil-exclamation-triangle" style="color:var(--orange);"></i> Items Requiring Attention</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="act-icon">🏫</span>
+                            <div class="act-info">
+                                <div class="act-title">New School Registration - School #1</div>
+                                <div class="act-sub">Submitted 1 April 2026: Awaiting verification</div>
+                            </div>
+                            <button class="action-btn action-approve" onclick="showPanel('pending', document.querySelector('[onclick*=pending]'))" title="Go to pending approvals to review this registration">Review</button>
+                        </div>
+                        <div class="activity-item">
+                            <span class="act-icon">🌱</span>
+                            <div class="act-info">
+                                <div class="act-title">New Community Registration - #SaveAnimals</div>
+                                <div class="act-sub">Submitted 30 March 2026: Awaiting verification</div>
+                            </div>
+                            <button class="action-btn action-approve" onclick="showPanel('pending', document.querySelector('[onclick*=pending]'))" title="Go to pending approvals to review this registration">Review</button>
+                        </div>
+                        <div class="activity-item">
+                            <span class="act-icon">📋</span>
+                            <div class="act-info">
+                                <div class="act-title">Content Moderation - 5 library items pending review</div>
+                                <div class="act-sub">Community and school submissions awaiting approval for publication</div>
+                            </div>
+                            <button class="action-btn action-view" title="View items pending content moderation">View Items</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3><i class="uil uil-history"></i> Recent Activity Log</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Action</th>
+                                <th>User / Organisation</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>02 Apr 2026, 07:55</td>
+                                <td>Admin login</td>
+                                <td>System Admin</td>
+                                <td><span class="status-pill published">Success</span></td>
+                            </tr>
+                            <tr>
+                                <td>01 Apr 2026, 16:30</td>
+                                <td>School approved</td>
+                                <td>School #2</td>
+                                <td><span class="status-pill published">Approved</span></td>
+                            </tr>
+                            <tr>
+                                <td>01 Apr 2026, 14:15</td>
+                                <td>Email sent</td>
+                                <td>All Active Schools</td>
+                                <td><span class="status-pill published">Sent</span></td>
+                            </tr>
+                            <tr>
+                                <td>31 Mar 2026, 11:40</td>
+                                <td>Access codes generated</td>
+                                <td>Indonesia Public High</td>
+                                <td><span class="status-pill published">Complete</span></td>
+                            </tr>
+                            <tr>
+                                <td>30 Mar 2026, 09:20</td>
+                                <td>Community registration received</td>
+                                <td>#SaveForests</td>
+                                <td><span class="status-pill pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!--PENDING APPROVALS -->
+            <div class="dash-panel" id="panel-pending">
+                <div class="dash-card">
+                    <h3><i class="uil uil-clock"></i> Pending Registrations</h3>
+                    <div class="warning-notice" style="background:#fff8e1; border-left:4px solid var(--orange); padding:12px 18px; font-size:14px; color:#7a4a10; border-radius:6px; margin-bottom:20px;">
+                        ⚠️ Organisations must be verified before being approved.
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Organisation</th>
+                                <th>Type</th>
+                                <th>Contact</th>
+                                <th>Submitted</th>
+                                <th>Verified?</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>School #1</strong><br><span style="font-size:12px;color:#777;">Secondary School</span></td>
+                                <td>School</td>
+                                <td>William Woodward<br><span style="font-size:12px;">smthng@sman5sby.sch.id</span></td>
+                                <td>1 Apr 2026</td>
+                                <td>
+                                    <label class="toggle-switch" title="Mark as verified after checking organisation legitimacy">
+                                        <input type="checkbox" id="verify1">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <button class="action-btn action-view" title="View full registration details" onclick="alert('Full details: SMA Negeri 5 Surabaya\nPrincipal: Bapak Suharto\nStudents: 450\nPhone: +62 31 5678 9012')">Details</button>
+                                    <button class="action-btn action-approve" title="Approve this school registration" onclick="approveOrg(this, 'SMA Negeri 5 Surabaya')">Approve</button>
+                                    <button class="action-btn action-reject" title="Reject this registration" onclick="rejectOrg(this)">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>#SaveForests</strong><br><span style="font-size:12px;color:#777;">Community Group</span></td>
+                                <td>Community</td>
+                                <td>Achala Santosh<br><span style="font-size:12px;">hi@saveanimalsind.org</span></td>
+                                <td>30 Mar 2026</td>
+                                <td>
+                                    <label class="toggle-switch" title="Mark as verified after checking organisation legitimacy">
+                                        <input type="checkbox" id="verify2">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <button class="action-btn action-view" title="View full registration details" onclick="alert('Full details: #SaveSulawesiForests\nContact: Ibu Ratna Dewi\nType: Environmental Community Group\nWork: Anti-poaching education and habitat mapping')">Details</button>
+                                    <button class="action-btn action-approve" title="Approve this community registration" onclick="approveOrg(this, '#SaveSulawesiForests')">Approve</button>
+                                    <button class="action-btn action-reject" title="Reject this registration" onclick="rejectOrg(this)">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>University Conservation Club</strong><br><span style="font-size:12px;color:#777;">University Group</span></td>
+                                <td>Community</td>
+                                <td>Dr. Dayo Yebi <br><span style="font-size:12px;">coventryr@ugm.ac.id</span></td>
+                                <td>28 Mar 2026</td>
+                                <td>
+                                    <label class="toggle-switch" title="Mark as verified">
+                                        <input type="checkbox" id="verify3" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <button class="action-btn action-view" title="View full registration details" onclick="alert('Full details: UGM Conservation Club\nMembers: 34\nVerified: University website confirmed')">Details</button>
+                                    <button class="action-btn action-approve" title="Approve this registration" onclick="approveOrg(this, 'UGM Conservation Club')">Approve</button>
+                                    <button class="action-btn action-reject" title="Reject this registration" onclick="rejectOrg(this)">Reject</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!--SCHOOLS & TEACHERS  -->
+            <div class="dash-panel" id="panel-schools">
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏫</div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Active Schools</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👩‍🏫</div>
+                        <div class="stat-value">38</div>
+                        <div class="stat-label">Registered Teachers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👨‍🎓</div>
+                        <div class="stat-value">214</div>
+                        <div class="stat-label">Enrolled Students</div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3><i class="uil uil-university"></i> Registered Schools</h3>
+                    <p style="font-size:13px;color:#777;margin-bottom:16px;">Only verified and approved schools are listed here. Student personal profiles are never visible to the public.</p>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>School Name</th>
+                                <th>Location</th>
+                                <th>Teachers</th>
+                                <th>Students</th>
+                                <th>Subscription</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>School #1</strong></td>
+                                <td>Jakarta</td>
+                                <td>4</td>
+                                <td>67</td>
+                                <td><span class="status-pill published">Active</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View school details and subscription info">View</button>
+                                    <button class="action-btn action-reject" title="Suspend this school account" onclick="alert('Account suspension would require confirmation. This action is reversible.')">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>School #2</strong></td>
+                                <td>Bali</td>
+                                <td>3</td>
+                                <td>52</td>
+                                <td><span class="status-pill published">Active</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View school details">View</button>
+                                    <button class="action-btn action-reject" title="Suspend this school account">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Universitas Sam Ratulangi</strong></td>
+                                <td>Manado, North Sulawesi</td>
+                                <td>2</td>
+                                <td>31</td>
+                                <td><span class="status-pill published">Active</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View school details">View</button>
+                                    <button class="action-btn action-reject" title="Suspend this school account">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>SDN 12 Ubud Bali</strong></td>
+                                <td>Ubud, Bali</td>
+                                <td>1</td>
+                                <td>18</td>
+                                <td><span class="status-pill pending">Renewal Due</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View school details">View</button>
+                                    <button class="action-btn action-approve" title="Renew subscription" onclick="alert('Subscription renewal notice sent to school principal.')">Renew</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- COMMUNITY ORGANISATIONS  -->
+            <div class="dash-panel" id="panel-communities">
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">🌿</div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Active Communities</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👤</div>
+                        <div class="stat-value">95</div>
+                        <div class="stat-label">Community Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value">38</div>
+                        <div class="stat-label">Published Contributions</div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3><i class="uil uil-users-alt"></i> Registered Community Organisations</h3>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Organisation</th>
+                                <th>Type</th>
+                                <th>Members</th>
+                                <th>Contributions</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Wildlife Patrol Network</strong></td>
+                                <td>Wildlife Monitoring</td>
+                                <td>12</td>
+                                <td>8</td>
+                                <td><span class="status-pill published">Active</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View community profile and contributions">View</button>
+                                    <button class="action-btn action-reject" title="Suspend this organisation">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nature Observer Community</strong></td>
+                                <td>Citizen Science</td>
+                                <td>24</td>
+                                <td>14</td>
+                                <td><span class="status-pill published">Active</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View community profile">View</button>
+                                    <button class="action-btn action-reject" title="Suspend this organisation">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Save Indonesian Animals</strong></td>
+                                <td>Environmental NGO</td>
+                                <td>18</td>
+                                <td>11</td>
+                                <td><span class="status-pill published">Active</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View community profile">View</button>
+                                    <button class="action-btn action-reject" title="Suspend this organisation">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wildlife Community Group</strong></td>
+                                <td>Community Monitoring</td>
+                                <td>9</td>
+                                <td>5</td>
+                                <td><span class="status-pill published">Active</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View community profile">View</button>
+                                    <button class="action-btn action-reject" title="Suspend this organisation">Suspend</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SCHOOL ADMIN PANEL -->
+            <div class="dash-panel" id="panel-schooladmin">
+                <div class="dash-card">
+                    <h3><i class="uil uil-graduation-cap"></i> School Admin Panel</h3>
+                    <p style="font-size:14px;color:#555;margin-bottom:20px;">
+                        As an authorised school administrator, you can register teachers and enrol students for approved schools. Teachers are assigned to classes; students receive unique access codes to register.
+                    </p>
+
+                    <!-- Select school -->
+                    <div class="form-group" style="max-width:400px; margin-bottom:24px;">
+                        <label for="selectSchool">Select School to Manage</label>
+                        <select id="selectSchool" title="Choose which school you are managing">
+                            <option value="">— Select a school —</option>
+                            <option value="sman3jkt">School #1</option>
+                            <option value="sman3bdg">School #2</option>
+                            <option value="unsrat">Universitas Sam Ratulangi</option>
+                            <option value="sdn12bali">Indonesia Public High</option>
+                        </select>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="reg-tabs">
+                        <button class="reg-tab active" onclick="switchAdminTab('teachers', this)" title="Manage teacher registrations for the selected school">Teachers</button>
+                        <button class="reg-tab" onclick="switchAdminTab('students', this)" title="Enrol students and generate access codes">Student Enrolment</button>
+                        <button class="reg-tab" onclick="switchAdminTab('codes', this)" title="Generate and manage student access codes">Access Codes</button>
+                    </div>
+
+                    <!-- Teachers tab -->
+                    <div class="reg-panel active" id="admin-tab-teachers">
+                        <p style="font-size:14px;color:#777;margin-bottom:16px;">Register a new teacher to the selected school. Only registered and assigned teachers may access student data.</p>
+                        <div class="reg-form">
+                            <h3 style="font-size:16px;font-weight:600;color:var(--green-dark);margin-bottom:18px;">Register a New Teacher</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tFirstName">First Name <span style="color:#c0392b;">*</span></label>
+                                    <input type="text" id="tFirstName" placeholder="e.g. Sari" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tLastName">Last Name <span style="color:#c0392b;">*</span></label>
+                                    <input type="text" id="tLastName" placeholder="e.g. Hartini" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tEmail">Email Address <span style="color:#c0392b;">*</span></label>
+                                    <input type="email" id="tEmail" placeholder="teacher@school.edu" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tClass">Assign to Class</label>
+                                    <select id="tClass" title="Assign this teacher to a class — they will only see data for this class">
+                                        <option value="">— Select class —</option>
+                                        <option>Year 7 Conservation</option>
+                                        <option>Year 8 Conservation</option>
+                                        <option>Year 9 Conservation (Class 9A)</option>
+                                        <option>Year 10 Conservation</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="privacy-notice" style="margin-bottom:16px;">
+                                🔒 The assigned teacher will only have access to student data for their specific class. They cannot view other classes' student information.
+                            </div>
+                            <button class="btn-primary" onclick="registerTeacher()" title="Register this teacher to the selected school">Register Teacher</button>
+                        </div>
+                        <h4 style="font-size:15px;font-weight:600;margin:24px 0 12px;">Current Teachers — SMA Negeri 3 Jakarta</h4>
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Name</th><th>Email</th><th>Assigned Class</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ms. Sari Hartini</td>
+                                    <td>s.hartini@sman3jkt.sch.id</td>
+                                    <td>Year 9 Conservation (9A)</td>
+                                    <td><span class="status-pill published">Active</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" title="View teacher profile">View</button>
+                                        <button class="action-btn action-reject" title="Remove teacher from this school">Remove</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Mr. Budi Prasetyo</td>
+                                    <td>b.prasetyo@sman3jkt.sch.id</td>
+                                    <td>Year 8 Conservation (8B)</td>
+                                    <td><span class="status-pill published">Active</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" title="View teacher profile">View</button>
+                                        <button class="action-btn action-reject" title="Remove teacher from this school">Remove</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Students tab -->
+                    <div class="reg-panel" id="admin-tab-students">
+                        <p style="font-size:14px;color:#777;margin-bottom:16px;">
+                            Enrol students by uploading a batch list or adding individually. Each student will receive a unique access code to register on the platform. Student profiles are never publicly visible.
+                        </p>
+                        <div class="reg-form" style="margin-bottom:20px;">
+                            <h3 style="font-size:16px;font-weight:600;color:var(--green-dark);margin-bottom:18px;">Enrol a Student</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sStudentId">Student Reference ID <span style="color:#c0392b;">*</span></label>
+                                    <input type="text" id="sStudentId" placeholder="e.g. STU-2024-001" required title="Internal student reference ID — not their full name for privacy">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sClass">Class <span style="color:#c0392b;">*</span></label>
+                                    <select id="sClass">
+                                        <option>Year 9 Conservation (Class 9A)</option>
+                                        <option>Year 8 Conservation (Class 8B)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="privacy-notice" style="margin-bottom:16px;">
+                                🔒 Only a student reference ID is stored publicly. Student full names and personal details are kept private and are never displayed on public-facing pages.
+                            </div>
+                            <button class="btn-primary" onclick="enrolStudent()" title="Enrol this student and generate their access code">Enrol Student &amp; Generate Code</button>
+                        </div>
+
+                        <div class="access-code-box" style="margin-bottom:16px;" id="generatedCode" style="display:none;">
+                            Access code generated for STU-2024-012: <strong>KH-STU-2024-A3B7</strong>
+                            <br><small style="color:#555;">Share this code securely with the student so they can register on the platform.</small>
+                        </div>
+
+                        <h4 style="font-size:15px;font-weight:600;margin:0 0 12px;">Enrolled Students — Year 9 Conservation (9A)</h4>
+                        <p style="font-size:12px;color:#888;margin-bottom:10px;">Showing student reference IDs only. Full names are stored securely and never displayed publicly.</p>
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Student ID</th><th>Class</th><th>Access Code</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>STU-2024-001</td><td>9A</td><td>KH-STU-2024-X7Y9</td><td><span class="status-pill published">Registered</span></td><td><button class="action-btn action-view" title="View student record">View</button></td></tr>
+                                <tr><td>STU-2024-002</td><td>9A</td><td>KH-STU-2024-M2N4</td><td><span class="status-pill published">Registered</span></td><td><button class="action-btn action-view" title="View student record">View</button></td></tr>
+                                <tr><td>STU-2024-003</td><td>9A</td><td>KH-STU-2024-P9Q1</td><td><span class="status-pill pending">Not Yet Registered</span></td><td><button class="action-btn action-note" title="Resend access code to student">Resend Code</button></td></tr>
+                                <tr><td>STU-2024-004</td><td>9A</td><td>KH-STU-2024-R5S6</td><td><span class="status-pill published">Registered</span></td><td><button class="action-btn action-view" title="View student record">View</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Access Codes tab -->
+                    <div class="reg-panel" id="admin-tab-codes">
+                        <p style="font-size:14px;color:#777;margin-bottom:16px;">
+                            Generate batch access codes for an entire class. Each code is unique and can only be used once. Students use these codes to register on the platform.
+                        </p>
+                        <div class="reg-form" style="margin-bottom:20px;">
+                            <h3 style="font-size:16px;font-weight:600;color:var(--green-dark);margin-bottom:18px;">Generate Batch Access Codes</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="batchClass">Class</label>
+                                    <select id="batchClass">
+                                        <option>Year 9 Conservation (Class 9A)</option>
+                                        <option>Year 8 Conservation (Class 8B)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="batchCount">Number of Codes</label>
+                                    <input type="number" id="batchCount" value="30" min="1" max="200" title="How many unique access codes to generate">
+                                </div>
+                            </div>
+                            <button class="btn-primary" onclick="generateBatchCodes()" title="Generate a batch of unique access codes for the selected class">Generate Codes</button>
+                        </div>
+                        <div id="batchCodeResult" style="display:none;" class="dash-card" style="background:var(--cream);">
+                            <h4 style="color:var(--green-dark);margin-bottom:12px;">✅ 30 access codes generated for Year 9 Conservation (Class 9A)</h4>
+                            <p style="font-size:13px;color:#555;margin-bottom:12px;">Download and distribute these codes securely to students. Each code expires after first use.</p>
+                            <button class="btn-primary" style="max-width:220px;" title="Download codes as a CSV file">📥 Download Codes (CSV)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMMUNICATIONS -->
+            <div class="dash-panel" id="panel-comms">
+                <div class="dash-card">
+                    <h3><i class="uil uil-envelope"></i> Compose Message</h3>
+                    <div class="compose-box">
+                        <h4>Send Email to Registered Organisations</h4>
+                        <div class="form-group">
+                            <label for="msgTo">To <span style="color:#c0392b;">*</span></label>
+                            <select id="msgTo" title="Select recipient for this communication">
+                                <option value="">— Select recipient —</option>
+                                <option>All Active Schools</option>
+                                <option>All Community Organisations</option>
+                                <option>All Users</option>
+                                <option>SMA Negeri 3 Jakarta</option>
+                                <option>SMAN 3 Bandung</option>
+                                <option>Kerinci Wildlife Patrol Network</option>
+                                <option>Bali Nature Observer Community</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="msgSubject">Subject <span style="color:#c0392b;">*</span></label>
+                            <input type="text" id="msgSubject" placeholder="e.g. Platform Update — New Features Available" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="msgBody">Message Body <span style="color:#c0392b;">*</span></label>
+                            <textarea id="msgBody" rows="6" placeholder="Write your message here. This will be sent as an email to the selected recipients." required></textarea>
+                        </div>
+                        <div style="display:flex; gap:12px;">
+                            <button class="btn-primary" onclick="sendMessage()" title="Send this email to the selected recipients">
+                                <i class="uil uil-message"></i> Send Email
+                            </button>
+                            <button class="btn-secondary" onclick="saveDraft()" title="Save as draft to send later" style="background:transparent;color:var(--green-dark);border:2px solid var(--green-dark);border-radius:8px;padding:10px 20px;cursor:pointer;font-size:14px;font-family:'Poppins',sans-serif;">
+                                Save Draft
+                            </button>
+                        </div>
+                        <p id="msgFeedback" style="margin-top:12px;font-size:13px;color:var(--green-dark);font-weight:500;"></p>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3><i class="uil uil-history"></i> Communication Log</h3>
+                    <p style="font-size:13px;color:#777;margin-bottom:16px;">All communications sent by admin staff are logged here for transparency and audit purposes.</p>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Sent By</th>
+                                <th>Recipient</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>01 Apr 2026</td>
+                                <td>System Admin</td>
+                                <td>All Active Schools</td>
+                                <td>April Platform Updates &amp; New Features</td>
+                                <td><span class="status-pill published">Sent</span></td>
+                                <td><button class="action-btn action-view" title="View this sent message">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>28 Mar 2026</td>
+                                <td>System Admin</td>
+                                <td>Bali Nature Observer Community</td>
+                                <td>Registration Approved — Welcome to Komodo Hub</td>
+                                <td><span class="status-pill published">Sent</span></td>
+                                <td><button class="action-btn action-view" title="View this sent message">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>25 Mar 2026</td>
+                                <td>System Admin</td>
+                                <td>All Community Organisations</td>
+                                <td>Content Moderation Policy Update</td>
+                                <td><span class="status-pill published">Sent</span></td>
+                                <td><button class="action-btn action-view" title="View this sent message">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>20 Mar 2026</td>
+                                <td>System Admin</td>
+                                <td>SDN 12 Ubud Bali</td>
+                                <td>Subscription Renewal Reminder</td>
+                                <td><span class="status-pill pending">Draft</span></td>
+                                <td>
+                                    <button class="action-btn action-view" title="View draft">View</button>
+                                    <button class="action-btn action-note" title="Send this draft now">Send</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>15 Mar 2026</td>
+                                <td>System Admin</td>
+                                <td>All Users</td>
+                                <td>Q1 2026 Conservation Impact Report</td>
+                                <td><span class="status-pill published">Sent</span></td>
+                                <td><button class="action-btn action-view" title="View this sent message">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BUSINESS DASHBOARD  -->
+            <div class="dash-panel" id="panel-business">
+                <div class="warning-notice" style="background:#fff3e0;border-left:4px solid var(--orange);padding:12px 18px;font-size:14px;color:#7a4a10;border-radius:6px;margin-bottom:24px;">
+                    🔒 This section is restricted to Project Director and Management-level users.
+                </div>
+
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-value">20</div>
+                        <div class="stat-label">Active Subscriptions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value">£4,800</div>
+                        <div class="stat-label">Monthly Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-value">+18%</div>
+                        <div class="stat-label">Growth (Q1 2026)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-value">4.7/5</div>
+                        <div class="stat-label">Avg. Satisfaction</div>
+                    </div>
+                </div>
+
+                <!-- Subscription chart -->
+                <div class="dash-card">
+                    <h3><i class="uil uil-chart-growth"></i> Subscriptions by Month (2025/2026) </h3>
+                    <p style="font-size:13px;color:#777;margin-bottom:16px;">Total active subscribers (schools + communities).</p>
+                    <div class="bar-chart">
+                        <div class="bar-col">
+                            <div class="bar-value">8</div>
+                            <div class="bar-fill" style="height:40%;"></div>
+                            <div class="bar-label">Sep 25</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-value">10</div>
+                            <div class="bar-fill" style="height:50%;"></div>
+                            <div class="bar-label">Oct 25</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-value">11</div>
+                            <div class="bar-fill" style="height:55%;"></div>
+                            <div class="bar-label">Nov 25</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-value">12</div>
+                            <div class="bar-fill" style="height:60%;"></div>
+                            <div class="bar-label">Dec 25</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-value">14</div>
+                            <div class="bar-fill" style="height:70%;"></div>
+                            <div class="bar-label">Jan 26</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-value">15</div>
+                            <div class="bar-fill" style="height:75%;"></div>
+                            <div class="bar-label">Feb 26</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-value">18</div>
+                            <div class="bar-fill" style="height:90%;"></div>
+                            <div class="bar-label">Mar 26</div>
+                        </div>
+                        <div class="bar-col">
+                            <div class="bar-value">20</div>
+                            <div class="bar-fill" style="height:100%; background:linear-gradient(180deg, var(--orange), var(--green-mid));"></div>
+                            <div class="bar-label">Apr 26</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User behaviour -->
+                <div class="dash-card">
+                    <h3><i class="uil uil-users-alt"></i> User Behaviour</h3>
+                    <p style="font-size:13px;color:#777;margin-bottom:20px;">All behaviour data is aggregated across user groups. No individual user is identifiable from this data.</p>
+                    <div class="stat-row">
+                        <div class="stat-card">
+                            <div class="stat-icon">🔑</div>
+                            <div class="stat-value">83%</div>
+                            <div class="stat-label">Monthly Active Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📖</div>
+                            <div class="stat-value">6.2</div>
+                            <div class="stat-label">Avg Pages/Session</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-value">14 min</div>
+                            <div class="stat-label">Avg Session Time</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎮</div>
+                            <div class="stat-value">2,140</div>
+                            <div class="stat-label">Quiz Completions (Month)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service usage -->
+                <div class="dash-card">
+                    <h3><i class="uil uil-server"></i> Service Usage Breakdown</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Feature</th><th>Usage This Month</th><th>Change vs Last Month</th><th>Top User Type</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Knowledge Base Views</td>
+                                <td>4,872</td>
+                                <td style="color:green;">▲ +12%</td>
+                                <td>Public (unauthenticated)</td>
+                            </tr>
+                            <tr>
+                                <td>Library Contributions Submitted</td>
+                                <td>47</td>
+                                <td style="color:green;">▲ +8%</td>
+                                <td>Community Members</td>
+                            </tr>
+                            <tr>
+                                <td>Student Activities Completed</td>
+                                <td>312</td>
+                                <td style="color:green;">▲ +22%</td>
+                                <td>Students</td>
+                            </tr>
+                            <tr>
+                                <td>Sighting Reports Submitted</td>
+                                <td>89</td>
+                                <td style="color:green;">▲ +5%</td>
+                                <td>Community Members</td>
+                            </tr>
+                            <tr>
+                                <td>Quiz Game Plays</td>
+                                <td>2,140</td>
+                                <td style="color:green;">▲ +34%</td>
+                                <td>Public (unauthenticated)</td>
+                            </tr>
+                            <tr>
+                                <td>Teacher Messages Sent</td>
+                                <td>156</td>
+                                <td style="color:red;">▼ -3%</td>
+                                <td>Teachers</td>
+                            </tr>
+                            <tr>
+                                <td>Donation Transactions</td>
+                                <td>38</td>
+                                <td style="color:green;">▲ +14%</td>
+                                <td>Public (unauthenticated)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size:12px;color:#aaa;margin-top:12px;">
+                        ℹ️ All usage figures are aggregated across all users. No individual user data is included in this report. Data is refreshed every 24 hours.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // PANEL NAVIGATION 
+        function showPanel(id, link) {
+            document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById('panel-' + id).classList.add('active');
+            if (link) link.classList.add('active');
+        }
+
+        //  ADMIN TABS (school admin panel)
+        function switchAdminTab(id, btn) {
+            document.querySelectorAll('.reg-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.reg-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('admin-tab-' + id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        //  APPROVE/REJECT ORGANISATIONS
+        function approveOrg(btn, name) {
+            const row = btn.closest('tr');
+            row.querySelector('.status-pill, span[class*=status]') // fallback
+            // Replace the action buttons with an Approved badge
+            row.cells[row.cells.length - 1].innerHTML = '<span class="status-pill published">✓ Approved</span>';
+            // Update verified toggle if not already checked
+            const toggle = row.querySelector('input[type="checkbox"]');
+            if (toggle) toggle.checked = true;
+            alert('✅ ' + name + ' has been approved. A welcome email has been sent to their registered contact.');
+        }
+
+        function rejectOrg(btn) {
+            const reason = prompt('Please enter a reason for rejection (this will be sent to the applicant):');
+            if (reason !== null) {
+                const row = btn.closest('tr');
+                row.cells[row.cells.length - 1].innerHTML = '<span class="status-pill rejected">✗ Rejected</span>';
+                alert('Registration rejected. The applicant has been notified.');
+            }
+        }
+
+        // REGISTER TEACHER 
+        function registerTeacher() {
+            const first = document.getElementById('tFirstName').value.trim();
+            const last = document.getElementById('tLastName').value.trim();
+            const email = document.getElementById('tEmail').value.trim();
+            const cls = document.getElementById('tClass').value;
+
+            if (!first || !last || !email) {
+                alert('Please fill in all required fields (first name, last name, email) before registering a teacher.');
+                return;
+            }
+            if (!email.includes('@')) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            alert('✅ ' + first + ' ' + last + ' has been registered as a teacher and assigned to ' + (cls || 'no class yet') + '. A welcome email with login instructions has been sent to ' + email + '.');
+            document.getElementById('tFirstName').value = '';
+            document.getElementById('tLastName').value = '';
+            document.getElementById('tEmail').value = '';
+        }
+
+        // ENROL STUDENT
+        function enrolStudent() {
+            const id = document.getElementById('sStudentId').value.trim();
+            if (!id) {
+                alert('Please enter a student reference ID before enrolling.');
+                return;
+            }
+            const code = 'KH-STU-2025-' + Math.random().toString(36).substr(2, 4).toUpperCase();
+            const box = document.getElementById('generatedCode');
+            box.style.display = 'block';
+            box.innerHTML = 'Access code generated for <strong>' + id + '</strong>: <strong>' + code + '</strong><br><small style="color:#555;">Share this code securely with the student so they can register on the platform.</small>';
+            document.getElementById('sStudentId').value = '';
+        }
+
+        // BATCH ACCESS CODES 
+        function generateBatchCodes() {
+            const count = parseInt(document.getElementById('batchCount').value) || 30;
+            const cls = document.getElementById('batchClass').value;
+            const result = document.getElementById('batchCodeResult');
+            result.style.display = 'block';
+            result.innerHTML = '<h4 style="color:var(--green-dark);margin-bottom:12px;">✅ ' + count + ' access codes generated for ' + cls + '</h4><p style="font-size:13px;color:#555;margin-bottom:12px;">Download and distribute these codes securely to students. Each code expires after first use.</p><button class="btn-primary" style="max-width:220px;" title="Download codes as a CSV file" onclick="alert(\'In a live system, a CSV file of ' + count + ' unique access codes would download now.\')">📥 Download Codes (CSV)</button>';
+        }
+
+        // SEND MESSAGE 
+        function sendMessage() {
+            const to = document.getElementById('msgTo').value;
+            const subject = document.getElementById('msgSubject').value.trim();
+            const body = document.getElementById('msgBody').value.trim();
+            const feedback = document.getElementById('msgFeedback');
+
+            if (!to) { feedback.style.color = '#c0392b'; feedback.textContent = 'Please select a recipient.'; return; }
+            if (!subject) { feedback.style.color = '#c0392b'; feedback.textContent = 'Please enter a subject line.'; return; }
+            if (!body) { feedback.style.color = '#c0392b'; feedback.textContent = 'Please enter a message body.'; return; }
+
+            feedback.style.color = 'var(--green-dark)';
+            feedback.textContent = '✅ Email sent successfully to "' + to + '". The message has been logged in the communication log.';
+            document.getElementById('msgSubject').value = '';
+            document.getElementById('msgBody').value = '';
+        }
+
+        function saveDraft() {
+            const feedback = document.getElementById('msgFeedback');
+            feedback.style.color = '#555';
+            feedback.textContent = '📝 Draft saved. You can find it in the communication log.';
+        }
+    </script>
+</body>
+</html>

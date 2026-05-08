@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Komodo Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                </li>
+            </ul>
+            <a href="index.html" class="button" title="Log out of your teacher account" style="font-size:14px; padding:6px 16px;">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dash-body">
+
+        <!-- Sidebar -->
+        <aside class="dash-sidebar">
+            <div class="sidebar-title">Teacher Portal</div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="showPanel('overview', this)" title="Go to your overview">
+                    <i class="uil uil-chart-bar"></i> Overview
+                </a>
+                <a href="#" onclick="showPanel('content', this)" title="Manage class content">
+                    <i class="uil uil-book-alt"></i> Class Content
+                </a>
+                <a href="#" onclick="showPanel('work', this)" title="Review student submissions">
+                    <i class="uil uil-file-check-alt"></i> Student Work
+                </a>
+                <a href="#" onclick="showPanel('messages', this)" title="Send messages to students">
+                    <i class="uil uil-envelope"></i> Messages
+                    <span class="sidebar-badge">5</span>
+                </a>
+                <a href="#" onclick="showPanel('profile', this)" title="View your profile">
+                    <i class="uil uil-user-circle"></i> My Profile
+                </a>
+            </nav>
+            <div class="sidebar-security">
+                You can only access data for your assigned class. Student names are protected, submissions are referenced by Student ID only in public contexts.
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dash-main">
+
+            <div class="dash-header-bar">
+                <div>
+                    <h2>Welcome back, Ms. Hartini</h2>
+                    <p class="dash-welcome">Teacher : Year 9 Conservation (Class 9A)</p>
+                </div>
+                <div class="access-code-box" style="font-size:13px;" title="Access is restricted to your assigned class only">
+                    🔒 Access limited to: <strong>Year 9 Conservation (Class 9A)</strong>
+                </div>
+            </div>
+
+            <!-- OVERVIEW-->
+            <div class="dash-panel active" id="panel-overview">
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">👩‍🎓</div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Students in Class</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Pending Submissions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✉️</div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Unread Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📌</div>
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">Activities Published</div>
+                    </div>
+                </div>
+
+               
+                <div class="dash-card">
+                    <h3><i class="uil uil-clock"></i> Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="act-icon">📤</div>
+                            <div class="act-info">
+                                <div class="act-title">New submission from Student #9A-007: Tiger Tracks Report</div>
+                                <div class="act-sub">2 days ago: Awaiting review</div>
+                            </div>
+                            <span class="status-pill pending">Pending</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">✅</div>
+                            <div class="act-info">
+                                <div class="act-title">Activity reviewed: Habitat Mapping from Student #9A-003</div>
+                                <div class="act-sub">4 days ago</div>
+                            </div>
+                            <span class="status-pill published">Reviewed</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">📌</div>
+                            <div class="act-info">
+                                <div class="act-title">Published content: Forest Fragmentation and Tiger Territory</div>
+                                <div class="act-sub">1 week ago</div>
+                            </div>
+                            <span class="status-pill published">Published</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--CLASS CONTENT-->
+            <div class="dash-panel" id="panel-content">
+                <div class="dash-card">
+                    <h3><i class="uil uil-book-alt"></i> Class Content — Year 9 Conservation (US5)</h3>
+                    <p style="font-size:14px; color:#555; margin-bottom:16px;">Manage content you have selected from the Komodo Hub library for your class. Use the toggle to publish or unpublish items.</p>
+
+                    <table class="data-table" style="margin-bottom:20px;">
+                        <thead>
+                            <tr>
+                                <th>Content Title</th>
+                                <th>Type</th>
+                                <th>Added</th>
+                                <th>Published</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Introduction to Endangered Species</td>
+                                <td><span class="lib-type-tag article">Article</span></td>
+                                <td>10 Jan 2026</td>
+                                <td>
+                                    <label class="toggle-switch" title="Toggle published status">
+                                        <input type="checkbox" checked onchange="toggleContent(this)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </td>
+                                <td><button class="action-btn action-return" onclick="removeContent(this)" title="Remove this content from your class">Remove</button></td>
+                            </tr>
+                            <tr>
+                                <td>Habitat Types in Indonesia</td>
+                                <td><span class="lib-type-tag article">Article</span></td>
+                                <td>12 Jan 2026</td>
+                                <td>
+                                    <label class="toggle-switch" title="Toggle published status">
+                                        <input type="checkbox" checked onchange="toggleContent(this)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </td>
+                                <td><button class="action-btn action-return" onclick="removeContent(this)" title="Remove this content">Remove</button></td>
+                            </tr>
+                            <tr>
+                                <td>Deforestation Rates in Sumatra</td>
+                                <td><span class="lib-type-tag essay">Essay</span></td>
+                                <td>20 Jan 2026</td>
+                                <td>
+                                    <label class="toggle-switch" title="Toggle published status">
+                                        <input type="checkbox" checked onchange="toggleContent(this)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </td>
+                                <td><button class="action-btn action-return" onclick="removeContent(this)" title="Remove this content">Remove</button></td>
+                            </tr>
+                            <tr>
+                                <td>Bali Myna Flock Sighting Report</td>
+                                <td><span class="lib-type-tag sighting">Sighting</span></td>
+                                <td>28 Feb 2026</td>
+                                <td>
+                                    <label class="toggle-switch" title="Toggle published status">
+                                        <input type="checkbox" onchange="toggleContent(this)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </td>
+                                <td><button class="action-btn action-return" onclick="removeContent(this)" title="Remove this content">Remove</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <button class="btn-primary" onclick="openLibModal()" title="Browse the Komodo Hub library and add content to your class">+ Add Content from Library</button>
+                </div>
+            </div>
+
+            <!-- STUDENT WORK -->
+            <div class="dash-panel" id="panel-work">
+                <div class="dash-card">
+                    <h3><i class="uil uil-file-check-alt"></i> Student Submissions — Class 9A (US6)</h3>
+                    
+                    <div style="overflow-x:auto; margin-top:16px;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Submitted</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#9A-007</td>
+                                    <td>Tiger Tracks Sighting — Kerinci</td>
+                                    <td>Sighting Report</td>
+                                    <td>30 Mar 2026</td>
+                                    <td><span class="status-pill pending">Pending Review</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" title="View this submission" onclick="viewSubmission(this)">View</button>
+                                        <button class="action-btn action-note" title="Add a note or feedback to this submission" onclick="toggleNote(this)">Note</button>
+                                        <button class="action-btn action-return" title="Return this submission with feedback" onclick="returnWork(this)">Return</button>
+                                    </td>
+                                </tr>
+                                <tr class="note-row">
+                                    <td colspan="6">
+                                        <textarea class="note-textarea" placeholder="Add a note or feedback for Student #9A-007..."></textarea>
+                                        <button class="btn-primary" style="margin-top:8px; padding:8px 18px; font-size:13px;" onclick="saveNote(this)" title="Save this note">Save Note</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#9A-003</td>
+                                    <td>Why the Javan Rhino Matters</td>
+                                    <td>Essay</td>
+                                    <td>18 Mar 2026</td>
+                                    <td><span class="status-pill reviewed">Reviewed</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" title="View this submission" onclick="viewSubmission(this)">View</button>
+                                        <button class="action-btn action-note" title="Add or edit a note" onclick="toggleNote(this)">Note</button>
+                                        <button class="action-btn action-return" title="Return with feedback" onclick="returnWork(this)">Return</button>
+                                    </td>
+                                </tr>
+                                <tr class="note-row">
+                                    <td colspan="6">
+                                        <textarea class="note-textarea" placeholder="Add a note for Student #9A-003..."></textarea>
+                                        <button class="btn-primary" style="margin-top:8px; padding:8px 18px; font-size:13px;" onclick="saveNote(this)" title="Save this note">Save Note</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#9A-012</td>
+                                    <td>Community Conservation in Sulawesi</td>
+                                    <td>Essay</td>
+                                    <td>25 Mar 2026</td>
+                                    <td><span class="status-pill pending">Pending Review</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" title="View this submission" onclick="viewSubmission(this)">View</button>
+                                        <button class="action-btn action-note" title="Add a note" onclick="toggleNote(this)">Note</button>
+                                        <button class="action-btn action-return" title="Return with feedback" onclick="returnWork(this)">Return</button>
+                                    </td>
+                                </tr>
+                                <tr class="note-row">
+                                    <td colspan="6">
+                                        <textarea class="note-textarea" placeholder="Add a note for Student #9A-012..."></textarea>
+                                        <button class="btn-primary" style="margin-top:8px; padding:8px 18px; font-size:13px;" onclick="saveNote(this)" title="Save this note">Save Note</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#9A-019</td>
+                                    <td>Bird Survey — North Sulawesi</td>
+                                    <td>Sighting Report</td>
+                                    <td>20 Mar 2026</td>
+                                    <td><span class="status-pill returned">Returned</span></td>
+                                    <td>
+                                        <button class="action-btn action-view" title="View this submission" onclick="viewSubmission(this)">View</button>
+                                        <button class="action-btn action-note" title="Add a note" onclick="toggleNote(this)">Note</button>
+                                        <button class="action-btn action-return" title="Return with updated feedback" onclick="returnWork(this)">Return</button>
+                                    </td>
+                                </tr>
+                                <tr class="note-row">
+                                    <td colspan="6">
+                                        <textarea class="note-textarea" placeholder="Add a note for Student #9A-019..."></textarea>
+                                        <button class="btn-primary" style="margin-top:8px; padding:8px 18px; font-size:13px;" onclick="saveNote(this)" title="Save this note">Save Note</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGES-->
+            <div class="dash-panel" id="panel-messages">
+                <div class="dash-card">
+                    <h3><i class="uil uil-envelope"></i> Class Messages (US7)</h3>
+                    
+
+                    <div class="compose-box" style="margin-top:16px; margin-bottom:24px;">
+                        <h4>✏️ Compose Message</h4>
+                        <div class="form-group">
+                            <label for="t-msg-to">To (Student)</label>
+                            <select id="t-msg-to" title="Select which student to send a message to">
+                                <option value="">-- Select a student --</option>
+                                <option>Student #9A-001</option>
+                                <option>Student #9A-002</option>
+                                <option>Student #9A-003</option>
+                                <option>Student #9A-004</option>
+                                <option>Student #9A-005</option>
+                                <option>Student #9A-006</option>
+                                <option>Student #9A-007</option>
+                                <option>All Students (Class 9A)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-msg-subject">Subject</label>
+                            <input type="text" id="t-msg-subject" placeholder="Message subject..." title="Enter the message subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="t-msg-body">Message</label>
+                            <textarea id="t-msg-body" placeholder="Type your message here..." title="Write your message"></textarea>
+                        </div>
+                        <button class="btn-primary" onclick="sendTeacherMessage()" title="Send this message to the selected student(s)">Send Message</button>
+                        <p id="t-msg-sent" style="display:none; margin-top:10px; color:var(--green-dark); font-size:13px;">✅ Message sent successfully.</p>
+                    </div>
+
+                    <h4 style="font-size:16px; font-weight:600; color:var(--green-dark); margin-bottom:12px;">Sent Messages</h4>
+                    <div class="msg-list">
+                        <div class="msg-item">
+                            <div class="msg-meta">To: Student #9A-007 — Yesterday at 14:32</div>
+                            <div class="msg-subject">Feedback on your Habitat Mapping Activity</div>
+                            <div class="msg-preview">Great work on the habitat mapping exercise! Your identification of the buffer zone boundaries was particularly well done...</div>
+                        </div>
+                        <div class="msg-item">
+                            <div class="msg-meta">To: All Students (Class 9A) — 3 days ago at 09:15</div>
+                            <div class="msg-subject">Reminder: Tiger Territory Report Due Soon</div>
+                            <div class="msg-preview">Just a reminder that your Forest Fragmentation and Tiger Territory activity is due on 10 April...</div>
+                        </div>
+                        <div class="msg-item">
+                            <div class="msg-meta">To: All Students (Class 9A) — 1 week ago</div>
+                            <div class="msg-subject">Welcome to Year 9 Conservation!</div>
+                            <div class="msg-preview">Welcome to the Komodo Hub student portal! I'm excited to work with you this term...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY PROFILE-->
+            <div class="dash-panel" id="panel-profile">
+                <div class="dash-card">
+                    <h3><i class="uil uil-user-circle"></i> My Profile</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="Ibu Hartini Suryono" title="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" value="hartini.suryono@smanegjkt3.sch.id" title="Your email address">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Assigned Class</label>
+                            <input type="text" value="Year 9 Conservation (Class 9A)" disabled title="Your assigned class — contact admin to change">
+                        </div>
+                        <div class="form-group">
+                            <label>Account Since</label>
+                            <input type="text" value="January 2026" disabled title="Date your account was created">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>School</label>
+                        <input type="text" value="SMA Negeri 3 Jakarta" disabled title="Your registered school">
+                    </div>
+                    <button class="btn-primary" onclick="saveTeacherProfile()" title="Save profile changes">Save Changes</button>
+                    <p id="teacher-profile-saved" style="display:none; margin-top:10px; font-size:13px; color:var(--green-dark);">✅ Profile updated.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Library Selection Modal -->
+    <div class="lib-select-modal" id="libModal">
+        <div class="lib-select-box">
+            <h3>Add Content from Library</h3>
+            <p style="font-size:14px; color:#777; margin-bottom:16px;">Select items from the Komodo Hub library to add to your class content list.</p>
+
+            <div class="lib-select-item">
+                <input type="checkbox" id="lib1" title="Select this item">
+                <div class="li-info">
+                    <div class="li-title">Community-Led Conservation: Lessons from Sulawesi</div>
+                    <div class="li-type">Essay — Published 8 March 2026</div>
+                </div>
+            </div>
+            <div class="lib-select-item">
+                <input type="checkbox" id="lib2" title="Select this item">
+                <div class="li-info">
+                    <div class="li-title">Sumatran Tiger Track Recorded Near Kerinci</div>
+                    <div class="li-type">Sighting Report — Published 12 March 2026</div>
+                </div>
+            </div>
+            <div class="lib-select-item">
+                <input type="checkbox" id="lib3" title="Select this item">
+                <div class="li-info">
+                    <div class="li-title">Why the Javan Rhinoceros Matters: An Ecosystem Perspective</div>
+                    <div class="li-type">Essay — Published 5 February 2026</div>
+                </div>
+            </div>
+            <div class="lib-select-item">
+                <input type="checkbox" id="lib4" title="Select this item">
+                <div class="li-info">
+                    <div class="li-title">Deforestation Rates in Sumatra: A 10-Year Review</div>
+                    <div class="li-type">Article — Published 15 January 2026</div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:20px;">
+                <button class="btn-primary" onclick="addSelectedContent()" title="Add selected items to your class">Add Selected</button>
+                <button class="btn-secondary" onclick="closeLibModal()" title="Cancel without adding">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPanel(name, link) {
+            event.preventDefault();
+            document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            link.classList.add('active');
+        }
+
+        function toggleNote(btn) {
+            const row = btn.closest('tr').nextElementSibling;
+            if (row && row.classList.contains('note-row')) {
+                row.classList.toggle('open');
+            }
+        }
+
+        function saveNote(btn) {
+            const ta = btn.previousElementSibling;
+            if (!ta.value.trim()) { alert('Please enter a note before saving.'); return; }
+            alert('Note saved: "' + ta.value.trim().substring(0, 60) + (ta.value.length > 60 ? '...' : '') + '"');
+        }
+
+        function viewSubmission(btn) {
+            const row = btn.closest('tr');
+            const title = row.cells[1].textContent;
+            alert('Viewing: "' + title + '"\n\nIn a live system, this would open the full submission for review.');
+        }
+
+        function returnWork(btn) {
+            const row = btn.closest('tr');
+            const id = row.cells[0].textContent;
+            if (confirm('Return submission from ' + id + ' with feedback? The student will be notified.')) {
+                row.cells[4].innerHTML = '<span class="status-pill returned">Returned</span>';
+            }
+        }
+
+        function toggleContent(checkbox) {
+            const row = checkbox.closest('tr');
+            const title = row.cells[0].textContent;
+            const status = checkbox.checked ? 'published' : 'unpublished';
+            console.log(title + ' is now ' + status);
+        }
+
+        function removeContent(btn) {
+            const row = btn.closest('tr');
+            const title = row.cells[0].textContent;
+            if (confirm('Remove "' + title + '" from your class content?')) {
+                row.remove();
+            }
+        }
+
+        function openLibModal() {
+            document.getElementById('libModal').classList.add('open');
+        }
+
+        function closeLibModal() {
+            document.getElementById('libModal').classList.remove('open');
+        }
+
+        function addSelectedContent() {
+            const checked = document.querySelectorAll('.lib-select-modal input[type="checkbox"]:checked');
+            if (checked.length === 0) { alert('Please select at least one item.'); return; }
+            alert(checked.length + ' item(s) added to your class content list.');
+            checked.forEach(c => c.checked = false);
+            closeLibModal();
+        }
+
+        document.getElementById('libModal').addEventListener('click', function(e) {
+            if (e.target === this) closeLibModal();
+        });
+
+        function sendTeacherMessage() {
+            const to = document.getElementById('t-msg-to').value;
+            const subj = document.getElementById('t-msg-subject').value.trim();
+            const body = document.getElementById('t-msg-body').value.trim();
+            if (!to) { alert('Please select a recipient.'); return; }
+            if (!subj || !body) { alert('Please enter a subject and message.'); return; }
+            document.getElementById('t-msg-sent').style.display = 'block';
+            document.getElementById('t-msg-subject').value = '';
+            document.getElementById('t-msg-body').value = '';
+            document.getElementById('t-msg-to').value = '';
+            setTimeout(() => { document.getElementById('t-msg-sent').style.display = 'none'; }, 4000);
+        }
+
+        function saveTeacherProfile() {
+            document.getElementById('teacher-profile-saved').style.display = 'block';
+            setTimeout(() => { document.getElementById('teacher-profile-saved').style.display = 'none'; }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Memory Card Game</title>
+    <!--links the css file-->
+    <link rel="stylesheet" href="style2-game.css">
+</head>
+<body>
+    <!--back button to left corner of the screen-->
+    <button class="btn-back" onclick="exitGame()">&#8592; Go Back</button>
+    <!--main game page-->
+    <div id="gamePage">
+        <div class="container">
+            <!-- top header: title and stats-->
+            <div class="header">
+                <h1>🐾Animal Memory Card Game🐾</h1> 
+                <!--move counter-->
+                <div class="stats">
+                    <div class="stats-label">Moves</div>
+                    <div class="stats-value" id="movesVal">0</div>
+                </div>
+                <!--timer-->
+                <div class="stats">
+                    <div class="stats-label">Time</div>
+                    <div class="stats-value" id="timeVal">0:00</div>
+                </div>
+                <!--match counter-->
+                <div class="stats">
+                    <div class="stats-label">Matches</div>
+                    <div class="stats-value" id="matchesVal">0/10</div>
+                </div>
+            </div>
+            <!--game board: cards are created here by script.js-->
+            <div class="game-board" id="gameBoard"></div>
+            <!--buttons: start game shows first, restart shows after game begins-->
+            <div class="controls">
+                <button class="btn" id="startBtn" onclick="startGame()">Start Game</button>
+                <button class="btn btn-restart" id="restartBtn" onclick="buildBoard()" style="display:none">Restart</button>
+            </div>
+        </div>
+    </div>
+    <!--win modal: outside gamePage so it overlays correctly-->
+    <div class="modal" id="winModal">
+        <div class="modal-content">
+            <h2>🎉 You won! Amazing job! 🎉</h2>
+            <!--shows final time and moves-->
+            <p>Moves: <span id="finalMoves"></span> &nbsp;|&nbsp; Time: <span id="finalTime"></span></p>
+            <!--only shows if player beats their best score-->
+            <p id="newBestMsg" style="display:none; color:#2e7d52; font-weight:600;">🏆 New Best Score!</p>
+            <!--current score vs best score-->
+            <div class="score-summary">
+                <div class="score-box">
+                    <div class="score-box-label">Your Score</div>
+                    <div class="score-box-value" id="currentScore">—</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-box-label">Best Score</div>
+                    <div class="score-box-value" id="bestScore">—</div>
+                </div>
+            </div>
+            <!--scrollable list of past 10 scores-->
+            <div class="past-scores-title">Past Scores</div>
+            <ul id="pastScoresList"></ul>
+            <!--new game resets the board, exit goes back to game section-->
+            <div class="modal-buttons">
+                <button class="btn" onclick="newGame()">New Game</button>
+                <button class="btn btn-exit" onclick="exitGame()">Exit</button>
+            </div>
+        </div>
+    </div>
+    <!--links the js file-->
+    <script src="script2-game.js"></script>
+</body>
+</html>

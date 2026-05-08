@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donations - Komodo Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                    <a href="games.html" class="nav_link">Games</a>
+                    <a href="donations.html" class="nav_link active">Donations</a>
+                    <a href="register.html" class="nav_link">Register</a>
+                </li>
+            </ul>
+            <button class="button" id="form-open" title="Log in to your account">Login</button>
+        </nav>
+    </header>
+
+    <!-- Home Section (modal host only) -->
+    <section class="home modal-only">
+        <div class="form_container">
+            <i class="uil uil-times form_close" title="Close"></i>
+
+            <div class="form student_staff_form">
+                <form action="#">
+                    <h2>Select One</h2>
+                    <button class="button" id="student-login" title="Log in as a student">Student Login</button>
+                    <button class="button" id="staff-login" title="Log in as a teacher or admin">Staff Login</button>
+                    <div class="login_signup">
+                        Don't have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form login_form">
+                <form action="#">
+                    <h2>Login</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Enter your password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="option_field">
+                        <span class="checkbox">
+                            <input type="checkbox" id="check">
+                            <label for="check">Remember me</label>
+                        </span>
+                        <a href="#" class="forgot_pw">Forgot Password?</a>
+                    </div>
+                    <button class="button">Login Now</button>
+                    <div class="login_signup">
+                        Don't have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form signup_form">
+                <form action="#">
+                    <h2>Sign Up</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Create password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Confirm password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <button class="button">Sign Up Now</button>
+                    <div class="login_signup">
+                        Already have an account? <a href="#" class="login-link">Login</a>
+                    </div>
+                    <div class="login_signup" style="margin-top:10px;">
+                        <a href="register.html">Register your school or community</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Support Conservation</h1>
+        <p>Your donation directly funds habitat protection, anti-poaching work and community education programmes in Indonesia.</p>
+    </section>
+
+    <!-- Intro Section -->
+    <section style="background: var(--cream); padding: 50px 20px;">
+        <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">
+            <div>
+                <h2 style="font-size:28px; font-weight:600; color:var(--green-dark); margin-bottom:14px;">Protect Nature, Donate to Komodo Hub</h2>
+                <p style="font-size:15px; color:#555; line-height:1.7; margin-bottom:14px;">
+                    Nature needs us now, and it can't wait. With your support, we can ensure a healthy, thriving planet for future generations.
+                    Donate today to protect the beauty of our forests, oceans, grasslands, and rivers — and all they do for wildlife and for us.
+                </p>
+                <p style="font-size:15px; color:#555; line-height:1.7;">
+                    Every pound goes directly to conservation work on the ground in Indonesia, supporting rangers, educators and local communities.
+                </p>
+            </div>
+            <div style="text-align:center;">
+                <img src="panda img.jfif" alt="Wildlife in need of conservation" style="width:100%; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,0.14);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Cards -->
+    <section class="section-wrapper">
+        <h2 class="section-title text-center">Choose Your Impact</h2>
+        <p class="section-subtitle text-center">Every donation — large or small — makes a real difference. Choose a monthly giving tier or set your own amount.</p>
+
+        <div class="donation-cards-grid">
+            <!-- Tier 1 -->
+            <div class="donation-card">
+                <div class="donation-card-header">
+                    <span class="d-icon">🐯</span>
+                    <h3>Protect a Tiger</h3>
+                    <div class="d-price">£5</div>
+                    <div class="d-freq">per month</div>
+                </div>
+                <div class="donation-card-body">
+                    <ul>
+                        <li>Fund anti-poaching patrol equipment</li>
+                        <li>Support community wildlife education</li>
+                        <li>Receive monthly conservation newsletter</li>
+                        <li>Digital certificate of support</li>
+                    </ul>
+                    <button class="btn-donate" title="Donate £5 per month to protect tigers" onclick="handleDonate('Protect a Tiger', 5)">Donate £5/month</button>
+                </div>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="donation-card">
+                <div class="donation-card-header" style="background: linear-gradient(135deg, #5a3e1b, var(--brown));">
+                    <span class="d-icon">🦏</span>
+                    <h3>Save Rhino Habitat</h3>
+                    <div class="d-price">£15</div>
+                    <div class="d-freq">per month</div>
+                </div>
+                <div class="donation-card-body">
+                    <ul>
+                        <li>Protect critical rainforest areas</li>
+                        <li>Fund ranger training programmes</li>
+                        <li>Support habitat restoration projects</li>
+                        <li>Quarterly impact report</li>
+                        <li>Named on Komodo Hub supporter wall</li>
+                    </ul>
+                    <button class="btn-donate" title="Donate £15 per month to save rhino habitat" onclick="handleDonate('Save Rhino Habitat', 15)">Donate £15/month</button>
+                </div>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="donation-card">
+                <div class="donation-card-header" style="background: linear-gradient(135deg, #8b1a1a, #c0392b);">
+                    <span class="d-icon">🌿</span>
+                    <h3>Full Conservation Support</h3>
+                    <div class="d-price">£30</div>
+                    <div class="d-freq">per month</div>
+                </div>
+                <div class="donation-card-body">
+                    <ul>
+                        <li>All previous tier benefits included</li>
+                        <li>Sponsor a field researcher for one day</li>
+                        <li>Access to exclusive conservation webinars</li>
+                        <li>Annual printed species register booklet</li>
+                        <li>Direct updates from on-the-ground teams</li>
+                    </ul>
+                    <button class="btn-donate" title="Donate £30 per month for full conservation support" onclick="handleDonate('Full Conservation Support', 30)">Donate £30/month</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Amount -->
+        <div class="custom-donation">
+            <h3>Choose Your Own Amount</h3>
+            <p>Every penny counts. Enter any amount you can give and we'll put it straight to work.</p>
+            <div class="custom-amount-row">
+                <input type="number" id="customAmount" placeholder="£ Amount" min="1" step="1" title="Enter a custom donation amount in pounds">
+                <button class="btn-orange" onclick="handleCustomDonate()" title="Donate your custom amount">Donate Now</button>
+            </div>
+            <p id="customFeedback" style="margin-top:14px; color:var(--green-dark); font-weight:500;"></p>
+        </div>
+
+        <!-- How your donation helps -->
+        <div class="how-it-helps">
+            <h3>How Your Donation Helps</h3>
+            <div class="helps-grid">
+                <div class="help-item">
+                    <div class="h-icon">🛡️</div>
+                    <h4>Anti-Poaching</h4>
+                    <p>Funding rangers and patrol equipment to protect animals from illegal hunting.</p>
+                </div>
+                <div class="help-item">
+                    <div class="h-icon">🌳</div>
+                    <h4>Habitat Restoration</h4>
+                    <p>Replanting native forests and restoring degraded ecosystems critical for wildlife.</p>
+                </div>
+                <div class="help-item">
+                    <div class="h-icon">📚</div>
+                    <h4>Education</h4>
+                    <p>Running school programmes and community education to build conservation champions.</p>
+                </div>
+                <div class="help-item">
+                    <div class="h-icon">🔬</div>
+                    <h4>Research</h4>
+                    <p>Supporting field researchers tracking population trends and disease threats.</p>
+                </div>
+                <div class="help-item">
+                    <div class="h-icon">🤝</div>
+                    <h4>Community Support</h4>
+                    <p>Helping local communities develop sustainable livelihoods alongside wildlife.</p>
+                </div>
+            </div>
+        </div>
+
+        
+    </section>
+
+    <!-- Donation Confirmation Modal -->
+    <div id="donateConfirm" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:200; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:16px; padding:36px; max-width:420px; width:95%; text-align:center;">
+            <div style="font-size:52px; margin-bottom:14px;">💚</div>
+            <h3 style="font-size:22px; font-weight:600; color:var(--green-dark); margin-bottom:10px;">Thank You!</h3>
+            <p id="donateMsg" style="font-size:15px; color:#555; margin-bottom:20px;"></p>
+            <p style="font-size:13px; color:#888; margin-bottom:20px;">In a live system, you would now be redirected to a secure payment page. This is a demonstration project.</p>
+            <button class="btn-primary" onclick="closeDonateModal()" title="Close this confirmation">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="row">
+            <div class="col">
+                <h3>Komodo Hub</h3>
+                <p>Discover the world of endangered animals and learn how you can make a difference today.</p>
+            </div>
+            <div class="col">
+                <h3>Office <div class="underline"><span></span></div></h3>
+                <p>123 Wildlife Street, Conservation City</p>
+                <p>Indonesia</p>
+                <p class="email-id">aavijnssg@gmail.com</p>
+                <h4>+447778753627</h4>
+            </div>
+            <div class="col">
+                <h3>Links <div class="underline"><span></span></div></h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="knowledge-base.html">Knowledge Base</a></li>
+                    <li><a href="library.html">Library</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>Newsletter <div class="underline"><span></span></div></h3>
+                <form>
+                    <i class="uil uil-envelope-alt email"></i>
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="uil uil-arrow-right"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="#"><i class="uil uil-facebook-f"></i></a>
+                    <a href="#"><i class="uil uil-twitter"></i></a>
+                    <a href="#"><i class="uil uil-instagram"></i></a>
+                    <a href="#"><i class="uil uil-linkedin-alt"></i></a>
+                </div>
+                <p>Subscribe to our newsletter for updates on endangered animals.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2026 - Komodo Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const donateModal = document.getElementById('donateConfirm');
+
+        function handleDonate(tier, amount) {
+            document.getElementById('donateMsg').textContent =
+                `Your £${amount}/month donation to "${tier}" has been registered. Thank you for supporting conservation!`;
+            donateModal.style.display = 'flex';
+        }
+
+        function handleCustomDonate() {
+            const val = parseFloat(document.getElementById('customAmount').value);
+            if (!val || val < 1) {
+                document.getElementById('customFeedback').textContent = 'Please enter a valid amount (minimum £1).';
+                document.getElementById('customFeedback').style.color = '#b91c1c';
+                return;
+            }
+            document.getElementById('customFeedback').textContent = '';
+            document.getElementById('donateMsg').textContent =
+                `Your £${val.toFixed(2)} donation has been registered. Every penny counts — thank you!`;
+            donateModal.style.display = 'flex';
+        }
+
+        function closeDonateModal() {
+            donateModal.style.display = 'none';
+        }
+
+        donateModal.addEventListener('click', function(e) {
+            if (e.target === this) closeDonateModal();
+        });
+    </script>
+</body>
+</html>

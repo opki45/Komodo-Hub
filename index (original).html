@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komodo Hub Project</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <!--    Header Section    -->
+   <header class="header">
+        <nav class="nav">
+            <a href="#" class="nav_logo">Komodo Hub</a>
+
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                    <a href="games.html" class="nav_link">Games</a>
+                    <a href="donations.html" class="nav_link">Donations</a>
+                </li>
+            </ul>
+
+            <button class="button" id="form-open">Login</button>
+        </nav>
+   </header>
+
+   <!-- Home Section -->
+   <section class="home">
+       <div class="form_container">
+           <i class="uil uil-times form_close"></i>
+
+
+           <!--student/staff login-->
+            <div class="form student_staff_form">
+                <form action="#">
+                    <h2>Select One</h2>
+
+                    <button class="button" id="student-login">Student Login</button>
+                    <button class="button" id="staff-login">Staff Login</button>
+
+                    <div class="login_signup">
+                        Dont have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+                   
+                </form>
+            </div>
+
+
+           <!-- login form-->
+            <div class="form login_form">
+                <form action="#">
+                    <h2>Login</h2>
+
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+
+                    <div class="input_box">
+                        <input type="password" placeholder="Enter your password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide"></i>
+                    </div>
+
+                    <div class="option_field">
+                        <span class="checkbox">
+                            <input type="checkbox" id="check">
+                            <label for="check">Remember me</label>
+                        </span>
+                        <a href="#" class="forgot_pw">Forgot Password?</a>
+                    </div>
+
+                    <button class="button">Login Now</button>
+
+
+                    <div class="login_signup">
+                        Dont have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+
+                   
+                </form>
+            </div>
+
+            <!--Signup form-->
+            <div class="form signup_form">
+                <form action="#">
+                    <h2>Sign Up</h2>
+
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+
+                    <div class="input_box">
+                        <input type="password" placeholder="Create password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide"></i>
+                    </div>
+
+                    <div class="input_box">
+                        <input type="password" placeholder="Confirm password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide"></i>
+                    </div>
+
+                    
+                    <button class="button">Sign Up Now</button>
+
+
+                    <div class="login_signup">
+                        Already have an account? <a href="#" class="login-link">Login</a>
+                    </div>
+
+                   
+                </form>
+            </div>
+
+
+       </div>
+
+       <div class="video">
+            <video src="animalvideo.mp4" autoplay loop muted></video>
+            <p>Discover the world <br> of endangered animals</p>
+
+            <button class="btn">View More</button>
+            
+        </div>
+
+        
+
+        <div class="home_text">
+            <h1>Welcome to Komodo Hub</h1>
+            <h3> Nature needs your help, and it cant wait. Learn how you can make a difference today.</h3>
+            <p>Discover key facts about endagered animals - from the foods they eat to the threats they face in the wild -
+                 and find out how we can protect endangered species with global wildlife conservation work. 
+                 You can also download our full species register document</p>
+        </div>
+       
+
+        
+   </section>
+
+   <section class="animal_types">
+        <h1>Animal Types</h1>
+        
+        <div class="img_container">
+
+            <div class="img-slider">
+                <a href="">
+                    <img src="pangolin img.jfif" alt="">
+                </a>
+                <div class="img_description">
+                    Mammals
+                </div>    
+            </div>
+
+            <div class="img-slider">
+                <a href="">
+                    <img src="Komodo img.jfif" alt="">
+                </a>
+                <div class="img_description">
+                    Reptiles
+                </div>    
+            </div>
+
+            <div class="img-slider">
+                <a href="">
+                    <img src="bird imgg.jfif" alt="">
+                </a>
+                <div class="img_description">
+                    Birds
+                </div>    
+            </div>
+
+            <div class="img-slider">
+                <a href="">
+                    <img src="amphibians.jfif" alt="">
+                </a>
+                <div class="img_description">
+                    Amphibians
+                </div>    
+            </div>
+
+            <div class="img-slider">
+                <a href="">
+                    <img src="fish.jfif" alt="">
+                </a>
+                <div class="img_description">
+                    Fish
+                </div>    
+            </div>
+
+            <div class="img-slider">
+                <a href="">
+                    <img src="invertebrates.jfif" alt="">
+                </a>
+                <div class="img_description">
+                    Invertebrates
+                </div>    
+            </div>
+        </div>
+
+        <div class="img-button">
+            <button class="btn">View More</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="row">
+            <div class="col">
+                <h3>Komodo Hub</h3>
+                <p>Discover the world of endangered animals and learn how you can make a difference today.</p>
+            </div>
+            <div class="col">
+                <h3>Office <div class="underline"><span></span></div></h3>
+                <p>123 Wildlife Street, Conservation City</p>
+                <p>Indonesia</p>
+                <p class="email-id">aavijnssg@gmail.com</p>
+                <h4>+447778753627</h4>
+
+            </div>
+            <div class="col">
+                <h3>Links <div class="underline"><span></span></div></h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="library.html">Library</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    
+                </ul>
+            </div>
+            <div class="col">
+                <h3>Newsletter <div class="underline"><span></span></div></h3>
+                <form>
+                    <i class="uil uil-envelope-alt email"></i>
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="uil uil-arrow-right"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="#"><i class="uil uil-facebook-f"></i></a>
+                    <a href="#"><i class="uil uil-twitter"></i></a>
+                    <a href="#"><i class="uil uil-instagram"></i></a>
+                    <a href="#"><i class="uil uil-linkedin-alt"></i></a>
+                </div>
+                <p>Subscribe to our newsletter for updates on endangered animals.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2026 - Komodo Hub. All rights reserved.</p>
+    </footer>
+
+
+   <script src="script.js"></script>
+</body>
+</html>
+
+         

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - Komodo Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                    <a href="games.html" class="nav_link active">Games</a>
+                    <a href="donations.html" class="nav_link">Donations</a>
+                    <a href="register.html" class="nav_link">Register</a>
+                </li>
+            </ul>
+            <button class="button" id="form-open" title="Log in to your account">Login</button>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Conservation Games</h1>
+        <p>Learn about endangered species while having fun. Test your knowledge and help spread awareness!</p>
+    </section>
+
+    <!-- Home Section (modal host only — no layout space) -->
+    <section class="home modal-only">
+        <div class="form_container">
+            <i class="uil uil-times form_close" title="Close"></i>
+
+            <div class="form student_staff_form">
+                <form action="#">
+                    <h2>Select One</h2>
+                    <button class="button" id="student-login" title="Log in as a student">Student Login</button>
+                    <button class="button" id="staff-login" title="Log in as a teacher or admin">Staff Login</button>
+                    <div class="login_signup">
+                        Don't have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form login_form">
+                <form action="#">
+                    <h2>Login</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Enter your password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="option_field">
+                        <span class="checkbox">
+                            <input type="checkbox" id="check">
+                            <label for="check">Remember me</label>
+                        </span>
+                        <a href="#" class="forgot_pw">Forgot Password?</a>
+                    </div>
+                    <button class="button">Login Now</button>
+                    <div class="login_signup">
+                        Don't have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form signup_form">
+                <form action="#">
+                    <h2>Sign Up</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Create password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Confirm password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <button class="button">Sign Up Now</button>
+                    <div class="login_signup">
+                        Already have an account? <a href="#" class="login-link">Login</a>
+                    </div>
+                    <div class="login_signup" style="margin-top:10px;">
+                        <a href="register.html">Register your school or community</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Content -->
+    <section class="games-section">
+        <h2 class="section-title">Choose a Game</h2>
+        <p class="section-subtitle">Three interactive games to test and grow your conservation knowledge.</p>
+
+        <div class="game-cards-grid">
+            <!-- Game 1: Species Quiz -->
+            <div class="game-card">
+                <div class="game-card-header">
+                    <span class="g-icon">🧠</span>
+                    <h3>Species Quiz</h3>
+                </div>
+                <div class="game-card-body">
+                    <span class="difficulty">Beginner – Advanced</span>
+                    <p>Test your knowledge of Indonesian endangered species. Answer 5 questions about habitats, threats, populations and more!</p>
+                    <button class="btn-primary" id="play-quiz" title="Start the Species Quiz">Play Now</button>
+                </div>
+            </div>
+
+            <!-- Game 2: Match the Animal -->
+            <div class="game-card">
+                <div class="game-card-header">
+                    <span class="g-icon">🎴</span>
+                    <h3>Match the Animal</h3>
+                </div>
+                <div class="game-card-body">
+                    <span class="difficulty">Beginner</span>
+                    <p>Flip cards and match each endangered animal to its correct habitat or conservation status. Great for all ages!</p>
+                    <a href="card-match.html" class="btn-primary" id="play-match" title="Start the Match the Animal game" style="display:inline-block; text-align:center;">Play Now</a>
+                </div>
+            </div>
+
+            <!-- Game 3: Conservation Challenge -->
+            <div class="game-card">
+                <div class="game-card-header">
+                    <span class="g-icon">🌍</span>
+                    <h3>Conservation Challenge</h3>
+                </div>
+                <div class="game-card-body">
+                    <span class="difficulty">Intermediate</span>
+                    <p>Make real conservation decisions and see how your choices affect endangered populations. Can you save the species?</p>
+                    <button class="btn-primary" id="play-challenge" title="Start the Conservation Challenge">Play Now</button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Quiz Modal -->
+    <div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+        <div class="quiz-modal">
+            <button class="quiz-close" id="quizClose" title="Close quiz" aria-label="Close quiz">&times;</button>
+
+            <!-- Quiz in progress -->
+            <div id="quizContent">
+                <h2 id="quizTitle">Species Quiz</h2>
+                <p class="quiz-progress" id="quizProgress">Question 1 of 5</p>
+                <p class="quiz-question" id="quizQuestion"></p>
+                <div class="quiz-options" id="quizOptions"></div>
+                <p class="quiz-feedback" id="quizFeedback"></p>
+                <button class="btn-primary" id="quizNext" style="display:none;" title="Go to next question">Next Question &rarr;</button>
+            </div>
+
+            <!-- Score screen -->
+            <div id="quizScore" style="display:none;">
+                <div class="quiz-score">
+                    <div class="score-num" id="scoreNum">0/5</div>
+                    <p id="scoreMsg"></p>
+                    <button class="btn-primary" id="quizRestart" style="margin-top:20px;" title="Play the quiz again">Play Again</button>
+                    <a href="knowledge-base.html" class="btn-secondary" style="display:inline-block; margin-top:12px;" title="Learn more about species">Learn More &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="row">
+            <div class="col">
+                <h3>Komodo Hub</h3>
+                <p>Discover the world of endangered animals and learn how you can make a difference today.</p>
+            </div>
+            <div class="col">
+                <h3>Office <div class="underline"><span></span></div></h3>
+                <p>123 Wildlife Street, Conservation City</p>
+                <p>Indonesia</p>
+                <p class="email-id">aavijnssg@gmail.com</p>
+                <h4>+447778753627</h4>
+            </div>
+            <div class="col">
+                <h3>Links <div class="underline"><span></span></div></h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="knowledge-base.html">Knowledge Base</a></li>
+                    <li><a href="library.html">Library</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>Newsletter <div class="underline"><span></span></div></h3>
+                <form>
+                    <i class="uil uil-envelope-alt email"></i>
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="uil uil-arrow-right"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="#"><i class="uil uil-facebook-f"></i></a>
+                    <a href="#"><i class="uil uil-twitter"></i></a>
+                    <a href="#"><i class="uil uil-instagram"></i></a>
+                    <a href="#"><i class="uil uil-linkedin-alt"></i></a>
+                </div>
+                <p>Subscribe to our newsletter for updates on endangered animals.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2026 - Komodo Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        //QUIZ DATA
+        const quizQuestions = [
+            {
+                question: "How many Javan Rhinoceroses are estimated to remain in the wild?",
+                options: ["Around 75", "Around 500", "Around 1,200", "Around 2,000"],
+                answer: 0,
+                explanation: "Correct! Only approximately 75 Javan Rhinoceroses remain, all in Ujung Kulon National Park."
+            },
+            {
+                question: "What is the primary habitat of the Sumatran Tiger?",
+                options: ["Savanna grasslands", "Tropical rainforests", "Desert scrubland", "Alpine tundra"],
+                answer: 1,
+                explanation: "Correct! Sumatran Tigers live in the tropical rainforests of Sumatra."
+            },
+            {
+                question: "Which Indonesian species is critically endangered due largely to illegal trapping for the cage-bird trade?",
+                options: ["Javan Hawk-Eagle", "Tarsier", "Bali Myna", "Celebes Crested Macaque"],
+                answer: 2,
+                explanation: "Correct! The Bali Myna (Leucopsar rothschildi) has been devastated by illegal trapping."
+            },
+            {
+                question: "The Celebes Crested Macaque is native to which Indonesian island?",
+                options: ["Bali", "Java", "Sulawesi", "Sumatra"],
+                answer: 2,
+                explanation: "Correct! The Celebes Crested Macaque lives in the rainforests of Sulawesi."
+            },
+            {
+                question: "What conservation status does the Tarsier currently hold on the IUCN Red List?",
+                options: ["Least Concern", "Near Threatened", "Vulnerable", "Critically Endangered"],
+                answer: 2,
+                explanation: "Correct! The Tarsier is classified as Vulnerable, with a declining population."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            const q = quizQuestions[currentQ];
+            document.getElementById('quizProgress').textContent = `Question ${currentQ + 1} of ${quizQuestions.length}`;
+            document.getElementById('quizQuestion').textContent = q.question;
+            document.getElementById('quizFeedback').textContent = '';
+            document.getElementById('quizNext').style.display = 'none';
+            answered = false;
+
+            const optionsEl = document.getElementById('quizOptions');
+            optionsEl.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = opt;
+                btn.title = `Select answer: ${opt}`;
+                btn.addEventListener('click', () => selectAnswer(i));
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+            answered = true;
+            const q = quizQuestions[currentQ];
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach((btn, i) => {
+                if (i === q.answer) btn.classList.add('correct');
+                else if (i === index) btn.classList.add('wrong');
+                btn.disabled = true;
+            });
+            if (index === q.answer) {
+                score++;
+                document.getElementById('quizFeedback').style.color = '#2d5a27';
+                document.getElementById('quizFeedback').textContent = '✓ ' + q.explanation;
+            } else {
+                document.getElementById('quizFeedback').style.color = '#880e4f';
+                document.getElementById('quizFeedback').textContent = '✗ ' + q.explanation;
+            }
+            if (currentQ < quizQuestions.length - 1) {
+                document.getElementById('quizNext').style.display = 'inline-block';
+            } else {
+                setTimeout(showScore, 1200);
+            }
+        }
+
+        function showScore() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('quizScore').style.display = 'block';
+            document.getElementById('scoreNum').textContent = `${score}/${quizQuestions.length}`;
+            const pct = (score / quizQuestions.length) * 100;
+            let msg = '';
+            if (pct === 100) msg = 'Perfect score! You are a conservation expert!';
+            else if (pct >= 60) msg = 'Great effort! Keep learning about endangered species.';
+            else msg = 'Keep going — every bit of knowledge helps protect these animals.';
+            document.getElementById('scoreMsg').textContent = msg;
+        }
+
+        function startQuiz() {
+            currentQ = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('quizScore').style.display = 'none';
+            loadQuestion();
+            document.getElementById('quizOverlay').classList.add('open');
+        }
+
+        document.getElementById('quizNext').addEventListener('click', () => {
+            currentQ++;
+            loadQuestion();
+        });
+
+        document.getElementById('quizClose').addEventListener('click', () => {
+            document.getElementById('quizOverlay').classList.remove('open');
+        });
+
+        document.getElementById('quizRestart').addEventListener('click', startQuiz);
+
+        document.getElementById('play-quiz').addEventListener('click', startQuiz);
+
+        // play-match is now a direct link to card-match.html — no JS handler needed.
+
+        document.getElementById('play-challenge').addEventListener('click', () => {
+            alert('Conservation Challenge is coming soon! Try the Species Quiz in the meantime.');
+        });
+
+        // Close quiz overlay on background click
+        document.getElementById('quizOverlay').addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('open');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conservation Library - Komodo Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link active">Library</a>
+                    <a href="games.html" class="nav_link">Games</a>
+                    <a href="donations.html" class="nav_link">Donations</a>
+                    <a href="register.html" class="nav_link">Register</a>
+                </li>
+            </ul>
+            <button class="button" id="form-open" title="Log in to your account">Login</button>
+        </nav>
+    </header>
+
+    <!-- Modal Host -->
+    <section class="home modal-only">
+        <div class="form_container">
+            <i class="uil uil-times form_close" title="Close"></i>
+            <div class="form student_staff_form">
+                <form action="#">
+                    <h2>Select One</h2>
+                    <button class="button" id="student-login" title="Log in as a student">Student Login</button>
+                    <button class="button" id="staff-login" title="Log in as a teacher or admin">Staff Login</button>
+                    <div class="login_signup">Don't have an account? <a href="#" class="signup-link">Sign Up</a></div>
+                </form>
+            </div>
+            <div class="form login_form">
+                <form action="#">
+                    <h2>Login</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Enter your password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="option_field">
+                        <span class="checkbox">
+                            <input type="checkbox" id="check">
+                            <label for="check">Remember me</label>
+                        </span>
+                        <a href="#" class="forgot_pw">Forgot Password?</a>
+                    </div>
+                    <button class="button">Login Now</button>
+                    <div class="login_signup">Don't have an account? <a href="#" class="signup-link">Sign Up</a></div>
+                </form>
+            </div>
+            <div class="form signup_form">
+                <form action="#">
+                    <h2>Sign Up</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Create password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Confirm password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <button class="button">Sign Up Now</button>
+                    <div class="login_signup">Already have an account? <a href="#" class="login-link">Login</a></div>
+                    <div class="login_signup" style="margin-top:10px;"><a href="register.html">Register your school or community</a></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Conservation Library</h1>
+        <p>Community sightings, articles and essays shared by schools and organisations across Indonesia.</p>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section-wrapper">
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" style="margin-top:24px;">
+            <button class="filter-tab active" data-filter="all" title="Show all library items" onclick="filterLibrary('all', this)">All</button>
+            <button class="filter-tab" data-filter="sighting" title="Show sighting reports only" onclick="filterLibrary('sighting', this)">Sighting Reports</button>
+            <button class="filter-tab" data-filter="article" title="Show articles only" onclick="filterLibrary('article', this)">Articles</button>
+            <button class="filter-tab" data-filter="essay" title="Show essays only" onclick="filterLibrary('essay', this)">Essays</button>
+        </div>
+
+        <!-- Library Grid -->
+        <div class="library-grid" id="libraryGrid">
+
+            <!-- Community Sighting 1 -->
+            <div class="library-card" data-type="sighting">
+                <div>
+                    <span class="lib-type-tag sighting">Sighting Report</span>
+                </div>
+                <h3>Sumatran Tiger Track Recorded Near Kerinci</h3>
+                <p>Fresh pugmarks and scratch marks on trees were recorded by a local ranger team along the forest edge of Kerinci Seblat National Park. Camera trap footage is being reviewed.</p>
+                <p class="lib-contributor">Contributed by: Budi Santoso — Kerinci Wildlife Patrol Network</p>
+                <div class="lib-meta">
+                    <span>📅 12 March 2026</span>
+                    <span class="status-pill published">Published</span>
+                </div>
+            </div>
+
+            <!-- Community Sighting 2 -->
+            <div class="library-card" data-type="sighting">
+                <div>
+                    <span class="lib-type-tag sighting">Sighting Report</span>
+                </div>
+                <h3>Bali Myna Flock Spotted in Bali Barat</h3>
+                <p>A flock of 14 Bali Mynas was observed foraging near the boundary of Bali Barat National Park. This is one of the largest wild sightings recorded in the past three years.</p>
+                <p class="lib-contributor">Contributed by: Dewi Rahayu — Bali Nature Observer Community</p>
+                <div class="lib-meta">
+                    <span>📅 28 February 2026</span>
+                    <span class="status-pill published">Published</span>
+                </div>
+            </div>
+
+            <!-- Community Article -->
+            <div class="library-card" data-type="article">
+                <div>
+                    <span class="lib-type-tag article">Article</span>
+                </div>
+                <h3>Deforestation Rates in Sumatra: A 10-Year Review</h3>
+                <p>An analysis of satellite imagery and ground surveys reveals that Sumatra lost over 2.6 million hectares of primary forest between 2015 and 2025 — a trend that directly threatens the Sumatran Tiger and other endemic species.</p>
+                <p class="lib-contributor">Contributed by: Yayasan Hutan Lestari — Environmental NGO</p>
+                <div class="lib-meta">
+                    <span>📅 15 January 2026</span>
+                    <span class="status-pill published">Published</span>
+                </div>
+            </div>
+
+            <!-- School Contribution 1 -->
+            <div class="library-card" data-type="essay">
+                <div>
+                    <span class="lib-type-tag essay">Essay</span>
+                </div>
+                <h3>Why the Javan Rhinoceros Matters: An Ecosystem Perspective</h3>
+                <p>This essay explores the role of the Javan Rhinoceros as a keystone species, examining how its grazing and browsing behaviour shapes the structure of Ujung Kulon's forest understory and supports biodiversity.</p>
+                <p class="lib-contributor" style="color:var(--brown);">Contributed by: SMA Negeri 3 Jakarta Conservation Program (School Contribution — no individual student names displayed)</p>
+                <div class="lib-meta">
+                    <span>📅 5 February 2026</span>
+                    <span class="status-pill published">Published</span>
+                </div>
+            </div>
+
+            <!-- School Contribution 2 -->
+            <div class="library-card" data-type="sighting">
+                <div>
+                    <span class="lib-type-tag sighting">Sighting Report</span>
+                </div>
+                <h3>Local Bird Survey: Tarsier Habitat Assessment</h3>
+                <p>Students conducted a guided biodiversity survey in a managed forest patch in North Sulawesi, recording 34 species of birds and identifying three trees confirmed as Tarsier roosting sites.</p>
+                <p class="lib-contributor" style="color:var(--brown);">Contributed by: Universitas Sam Ratulangi Conservation Program (School Contribution — no individual student names displayed)</p>
+                <div class="lib-meta">
+                    <span>📅 20 January 2026</span>
+                    <span class="status-pill published">Published</span>
+                </div>
+            </div>
+
+            <!-- Community Essay -->
+            <div class="library-card" data-type="essay">
+                <div>
+                    <span class="lib-type-tag essay">Essay</span>
+                </div>
+                <h3>Community-Led Conservation: Lessons from Sulawesi</h3>
+                <p>This piece documents how community-based monitoring programmes have reduced poaching rates of the Celebes Crested Macaque by 40% over five years, offering a model for other regions facing similar challenges.</p>
+                <p class="lib-contributor">Contributed by: Agus Permana — Sulawesi Wildlife Community Group</p>
+                <div class="lib-meta">
+                    <span>📅 8 March 2026</span>
+                    <span class="status-pill published">Published</span>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="libNoResults" style="display:none; text-align:center; color:#777; font-size:16px; padding:40px 0;">
+            No items found for this filter. Try selecting a different category.
+        </p>
+
+        <div class="text-center mt-40">
+            <p style="font-size:14px; color:#777; margin-bottom:16px;">Want to contribute to the library? Your school or community organisation can submit sighting reports, articles and essays after registering with Komodo Hub.</p>
+            <a href="register.html" class="btn-primary" title="Register your school or organisation to contribute content">Register to Contribute</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="row">
+            <div class="col">
+                <h3>Komodo Hub</h3>
+                <p>Discover the world of endangered animals and learn how you can make a difference today.</p>
+            </div>
+            <div class="col">
+                <h3>Office <div class="underline"><span></span></div></h3>
+                <p>123 Wildlife Street, Conservation City</p>
+                <p>Indonesia</p>
+                <p class="email-id">aavijnssg@gmail.com</p>
+                <h4>+447778753627</h4>
+            </div>
+            <div class="col">
+                <h3>Links <div class="underline"><span></span></div></h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="knowledge-base.html">Knowledge Base</a></li>
+                    <li><a href="library.html">Library</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>Newsletter <div class="underline"><span></span></div></h3>
+                <form>
+                    <i class="uil uil-envelope-alt email"></i>
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="uil uil-arrow-right"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="#"><i class="uil uil-facebook-f"></i></a>
+                    <a href="#"><i class="uil uil-twitter"></i></a>
+                    <a href="#"><i class="uil uil-instagram"></i></a>
+                    <a href="#"><i class="uil uil-linkedin-alt"></i></a>
+                </div>
+                <p>Subscribe to our newsletter for updates on endangered animals.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2026 - Komodo Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function filterLibrary(type, btn) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            const cards = document.querySelectorAll('.library-card');
+            let visible = 0;
+            cards.forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.style.display = '';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            document.getElementById('libNoResults').style.display = visible === 0 ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

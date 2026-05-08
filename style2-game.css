@@ -1,0 +1,404 @@
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    /* green leaf image as page background */
+    background: url('Baixar\ vetor\ de\ ilustração\ de\ fundo\ de\ folha\ verde\ gratuitamente.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* centres the game on the page */
+#gamePage {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px 0;
+}
+
+/* main game container*/
+.container {
+    text-align: center;
+    /* slight transparent white so the background shows through */
+    background: rgba(225, 225, 225, 0.92);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin: 40px auto;
+}
+
+/* title + stats */
+.header{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    color: #000;
+}
+
+/* each stat block (moves, time, matches)*/
+.stats {
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+}
+
+.stats-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.stats-value {
+    font-size: 1.2rem;
+    color: #2e7d52;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    min-height: auto;
+}
+
+/* default card- face-down shows leaf image */
+.card {
+    aspect-ratio: 1 / 1;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 2rem;
+    transition: transform 0.3s, background 0.3s;
+    /* lily pad image on the back of each card */
+    background-image: url('download\ \(2\).jpg');
+    background-size: cover;
+    background-position: center;
+    color: transparent;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 4px solid #6b8e23;
+    box-shadow: inset 0 0 0 2px #9aad52, 0 0 0 2px #4a6617
+}
+
+/* hide the animal emoji until cards is flipped */
+.card span {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+/* card flipped or matched card: removes leaf image, shows animal */
+.card.flipped, 
+.card.matched {
+    background-image: none;
+    background-color: #e8f5e9;
+    color: black;
+    transform: rotateY(180deg);
+    position: relative;
+}
+
+/* shows animal emoji when flipped or matched */
+.card.flipped span,
+.card.matched span {
+    opacity: 1;
+}
+
+/* leaf corners on the front of the card */
+.card.flipped::before, .card.matched::before {
+    content: '🍃';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    font-size: 13px;
+    transform: rotate(135deg);
+}
+
+.card.flipped::after, .card.flipped::after {
+    content: '🍃';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 13px;
+    transform: rotate(225deg);  
+}
+
+/* bottom leaf corners */
+.card.flipped span.corner-bl,
+.card.matched span.corner-bl {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    font-size: 13px;
+    transform: rotate(45deg);   
+}
+
+.card.flipped span.corner-br,
+.card.matched span.corner-br {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 13px;
+    transform: rotate(315deg);   
+}
+
+/* buttons */
+.controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* main green button style */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    background: #388e5e;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-back {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(7, 37, 21, 0.95);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    z-index: 99;
+    transition: background 0.3s;
+}
+/* coloring buttons */
+button:hover {
+    background: #2e7d52;
+}
+
+.btn-restart {
+    background: #81c784;
+}
+
+.btn-restart:hover {
+    background: #66bb6a;
+}
+
+/* exit button grey to make it stand out */
+.btn-exit {
+    background: #aaa;
+}
+
+.btn-exit:hover {
+    background: #888;
+}
+
+.btn-back:hover {
+    background: rgba(7, 37, 21, 1);
+}
+
+/* win modal */
+/* dark overlay behind the modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* white modal box */
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+    width: 90%;
+    max-width: 420px;
+}
+
+.modal-content h2 {
+    color: #2e7d52;
+}
+
+/* score section */
+/* side by side score boxes */
+.score-summary {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 12px 0;
+}
+
+.score-box {
+    background: #e8f5e9;
+    border-radius: 12px;
+    padding: 10px 20px;
+    min-width: 100px;
+}
+
+.score-box-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.score-box-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2e7d52;
+}
+
+/* past scores list title */
+.past-scores-title {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+}
+
+/* scrollable past scores list */
+#pastScoresList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 160px;
+    overflow-y: auto;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+}
+
+/*each row in the past scores list */
+#pastScoresList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid #c8e6c9;
+    color: #444;
+}
+
+#pastscoresList li:last-child {
+    border-bottom: none;
+}
+
+/* highlights the current game row in green */
+#pastScoresList li.current-run {
+    background: #e8f5e9;
+    font-weight: 600;
+    color: #2e7d52;
+}
+
+/* rank number on the left */
+.run-rank {
+    color: #bbb;
+    font-size: 11px;
+    min-width: 24px;
+}
+
+/* "This game" badge */
+.run-badge {
+    font-size: 10px;
+    background: #c8e6c9;
+    color: #2e7d52;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+/* modal bottom buttons */
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* responsive - phone */
+@media (max-width: 480px) {
+    .container {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.1rem;
+    }
+
+    .game-board {
+        gap: 6px;
+    }
+
+    .card {
+        font-size: 1.4rem;
+        border-radius: 10px;
+    }
+
+    .btn {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+
+/* responsive tablet */
+@media (min-width: 480px) and (max-width: 770px) {
+    .container {
+        padding: 20px;
+        max-width: 540px;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+
+    .game-board {
+        gap: 8px;
+    }
+
+    .card {
+        font-size: 1.7rem;
+        border-radius: 12px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+    
+    .modal-content {
+        padding: 24px;
+    }
+
+    .score-box {
+        padding: 8px 14px;
+        min-width: 80px;
+    }
+}

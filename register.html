@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Komodo Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                    <a href="games.html" class="nav_link">Games</a>
+                    <a href="donations.html" class="nav_link">Donations</a>
+                    <a href="register.html" class="nav_link active">Register</a>
+                </li>
+            </ul>
+            <button class="button" id="form-open" title="Log in to your account">Login</button>
+        </nav>
+    </header>
+
+    <!-- Modal Host -->
+    <section class="home modal-only">
+        <div class="form_container">
+            <i class="uil uil-times form_close" title="Close"></i>
+            <div class="form student_staff_form">
+                <form action="#">
+                    <h2>Select One</h2>
+                    <button class="button" id="student-login" title="Log in as a student">Student Login</button>
+                    <button class="button" id="staff-login" title="Log in as a teacher or admin">Staff Login</button>
+                    <div class="login_signup">Don't have an account? <a href="#" class="signup-link">Sign Up</a></div>
+                </form>
+            </div>
+            <div class="form login_form">
+                <form action="#">
+                    <h2>Login</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Enter your password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="option_field">
+                        <span class="checkbox">
+                            <input type="checkbox" id="check">
+                            <label for="check">Remember me</label>
+                        </span>
+                        <a href="#" class="forgot_pw">Forgot Password?</a>
+                    </div>
+                    <button class="button">Login Now</button>
+                    <div class="login_signup">Don't have an account? <a href="#" class="signup-link">Sign Up</a></div>
+                </form>
+            </div>
+            <div class="form signup_form">
+                <form action="#">
+                    <h2>Sign Up</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Create password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Confirm password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <button class="button">Sign Up Now</button>
+                    <div class="login_signup">Already have an account? <a href="#" class="login-link">Login</a></div>
+                    <div class="login_signup" style="margin-top:10px;"><a href="register.html">Register your school or community</a></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Register with Komodo Hub</h1>
+        <p>Join our growing network of schools and community organisations dedicated to Indonesian conservation education.</p>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="section-wrapper">
+
+        <!-- Registration Tabs -->
+        <div class="reg-tabs">
+            <button class="reg-tab active" id="tab-school" onclick="switchTab('school')" title="Register a school">🏫 Register a School</button>
+            <button class="reg-tab" id="tab-community" onclick="switchTab('community')" title="Register a community organisation">🌿 Register a Community Organisation</button>
+        </div>
+
+        <!-- SCHOOL REGISTRATION  -->
+        <div class="reg-panel active" id="panel-school">
+            <div class="success-msg" id="success-school">
+                <h3>✅ Application Submitted!</h3>
+                <p>Thank you for registering your school with Komodo Hub. Your application is now <strong>pending review</strong> by Yayasan Komodo admin.</p>
+                <p style="margin-top:10px;">You will receive a confirmation email within <strong>5 business days</strong>. Once approved, you will receive teacher login credentials and student access codes.</p>
+            </div>
+
+            <form class="reg-form" id="form-school" novalidate onsubmit="submitForm(event, 'school')">
+                <h2 style="font-size:22px; font-weight:600; color:var(--green-dark); margin-bottom:6px;">School Registration</h2>
+                <p style="font-size:14px; color:#777; margin-bottom:24px;">Fill in your school's details below. All fields marked with * are required.</p>
+
+                <div class="warning-notice">
+                    ⚠️ School registrations require approval by Yayasan Komodo admin before access is granted. You will receive an email within 5 business days of submitting this form.
+                </div>
+
+                <div style="margin-top:24px;"></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="s-name">School Name *</label>
+                        <input type="text" id="s-name" placeholder="e.g. SMA Negeri 3 Jakarta" required title="Enter the full official name of the school">
+                    </div>
+                    <div class="form-group">
+                        <label for="s-type">School Type *</label>
+                        <select id="s-type" required title="Select the type of educational institution">
+                            <option value="">Select school type...</option>
+                            <option>Primary School</option>
+                            <option>Secondary School</option>
+                            <option>University / College</option>
+                            <option>Vocational School</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="s-address">School Address *</label>
+                    <input type="text" id="s-address" placeholder="Street address" required title="Enter the school's street address">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="s-city">City / Region *</label>
+                        <input type="text" id="s-city" placeholder="e.g. Jakarta" required title="Enter the city or region">
+                    </div>
+                    <div class="form-group">
+                        <label for="s-country">Country *</label>
+                        <input type="text" id="s-country" placeholder="e.g. Indonesia" value="Indonesia" required title="Enter the country">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="s-principal">Principal / Head Teacher Name *</label>
+                        <input type="text" id="s-principal" placeholder="Full name" required title="Enter the principal's or head teacher's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="s-email">Principal Email *</label>
+                        <input type="email" id="s-email" placeholder="principal@school.edu" required title="Enter the principal's email address for correspondence">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="s-phone">Phone Number</label>
+                        <input type="tel" id="s-phone" placeholder="+62 21 1234 5678" title="Enter a contact phone number (optional)">
+                    </div>
+                    <div class="form-group">
+                        <label for="s-students">Estimated Student Count *</label>
+                        <input type="number" id="s-students" placeholder="e.g. 200" min="1" required title="Enter an approximate number of students at the school">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="s-hear">How did you hear about Komodo Hub?</label>
+                    <select id="s-hear" title="Let us know how you discovered Komodo Hub">
+                        <option value="">Select one...</option>
+                        <option>Search engine</option>
+                        <option>Social media</option>
+                        <option>Recommended by another school</option>
+                        <option>Yayasan Komodo event</option>
+                        <option>News article</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="privacy-notice">
+                    🔒 Your data is protected under Yayasan Komodo's data policy. Student data will never be publicly visible. School contact information is only used for account management and communications about your registration.
+                </div>
+
+                <div style="margin-top:20px;"></div>
+
+                <div class="form-check">
+                    <input type="checkbox" id="s-notdup" required title="Confirm this school has not already been registered">
+                    <label for="s-notdup">I confirm that this school is not already registered with Komodo Hub. Duplicate registrations will be rejected.</label>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" id="s-terms" required title="You must accept the terms and conditions to proceed">
+                    <label for="s-terms">I agree to the <a href="#" style="color:var(--green-mid);">Komodo Hub Terms and Conditions</a> and understand that approval is required before access is granted.</label>
+                </div>
+
+                <p id="school-error" style="color:#b91c1c; font-size:13px; display:none; margin-bottom:10px;">Please fill in all required fields and tick both checkboxes before submitting.</p>
+
+                <button type="submit" class="btn-primary" style="width:100%; padding:14px;" title="Submit school registration application">Submit Registration Application</button>
+            </form>
+        </div>
+
+        <!-- COMMUNITY REGISTRATION  -->
+        <div class="reg-panel" id="panel-community">
+            <div class="success-msg" id="success-community">
+                <h3>✅ Application Submitted!</h3>
+                <p>Thank you for registering your community organisation with Komodo Hub. Your application is now <strong>pending review</strong>.</p>
+                <p style="margin-top:10px;">You will receive an email within <strong>5 business days</strong>. Please note that community member profiles and approved contributions will be visible to the public.</p>
+            </div>
+
+            <form class="reg-form" id="form-community" novalidate onsubmit="submitForm(event, 'community')">
+                <h2 style="font-size:22px; font-weight:600; color:var(--green-dark); margin-bottom:6px;">Community Organisation Registration</h2>
+                <p style="font-size:14px; color:#777; margin-bottom:24px;">Register your community conservation group to contribute to the Komodo Hub library and access educational resources.</p>
+
+                <div class="warning-notice">
+                    ⚠️ Community registrations require approval by Yayasan Komodo admin before access is granted. You will receive an email within 5 business days.
+                </div>
+
+                <div class="public-notice" style="margin-top:14px;">
+                    👁️ Note: Community member profiles and approved contributions ARE visible to the public on the Komodo Hub Library page.
+                </div>
+
+                <div style="margin-top:24px;"></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="c-orgname">Organisation Name *</label>
+                        <input type="text" id="c-orgname" placeholder="e.g. Kerinci Wildlife Patrol Network" required title="Enter the full name of the organisation">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-orgtype">Organisation Type *</label>
+                        <select id="c-orgtype" required title="Select the type of organisation">
+                            <option value="">Select type...</option>
+                            <option>Environmental NGO</option>
+                            <option>Wildlife Group</option>
+                            <option>School Club</option>
+                            <option>Community Group</option>
+                            <option>Research Group</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="c-contact">Contact Name *</label>
+                        <input type="text" id="c-contact" placeholder="Primary contact person" required title="Enter the name of the primary contact person">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-email">Contact Email *</label>
+                        <input type="email" id="c-email" placeholder="contact@organisation.org" required title="Enter the contact email address">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="c-phone">Phone Number</label>
+                        <input type="tel" id="c-phone" placeholder="+62 21 1234 5678" title="Enter a contact phone number (optional)">
+                    </div>
+                    <div class="form-group">
+                        <label for="c-location">Location / Region *</label>
+                        <input type="text" id="c-location" placeholder="e.g. North Sulawesi, Indonesia" required title="Enter the location or region where the organisation operates">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="c-desc">Brief Description of Conservation Work *</label>
+                    <textarea id="c-desc" placeholder="Describe the conservation activities your organisation undertakes, the species or habitats you focus on, and your geographic area of operation..." required title="Provide a description of your organisation's conservation activities"></textarea>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" id="c-terms" required title="You must accept the terms and conditions to proceed">
+                    <label for="c-terms">I agree to the <a href="#" style="color:var(--green-mid);">Komodo Hub Terms and Conditions</a> and understand that approved contributions will be publicly visible in the library.</label>
+                </div>
+
+                <p id="community-error" style="color:#b91c1c; font-size:13px; display:none; margin-bottom:10px;">Please fill in all required fields and accept the terms before submitting.</p>
+
+                <button type="submit" class="btn-primary" style="width:100%; padding:14px;" title="Submit community organisation registration">Submit Registration Application</button>
+            </form>
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="row">
+            <div class="col">
+                <h3>Komodo Hub</h3>
+                <p>Discover the world of endangered animals and learn how you can make a difference today.</p>
+            </div>
+            <div class="col">
+                <h3>Office <div class="underline"><span></span></div></h3>
+                <p>123 Wildlife Street, Conservation City</p>
+                <p>Indonesia</p>
+                <p class="email-id">aavijnssg@gmail.com</p>
+                <h4>+447778753627</h4>
+            </div>
+            <div class="col">
+                <h3>Links <div class="underline"><span></span></div></h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="knowledge-base.html">Knowledge Base</a></li>
+                    <li><a href="library.html">Library</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>Newsletter <div class="underline"><span></span></div></h3>
+                <form>
+                    <i class="uil uil-envelope-alt email"></i>
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="uil uil-arrow-right"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="#"><i class="uil uil-facebook-f"></i></a>
+                    <a href="#"><i class="uil uil-twitter"></i></a>
+                    <a href="#"><i class="uil uil-instagram"></i></a>
+                    <a href="#"><i class="uil uil-linkedin-alt"></i></a>
+                </div>
+                <p>Subscribe to our newsletter for updates on endangered animals.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2026 - Komodo Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.reg-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.reg-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('panel-' + tab).classList.add('active');
+        }
+
+        function submitForm(e, type) {
+            e.preventDefault();
+            const form = document.getElementById('form-' + type);
+            const errEl = document.getElementById(type + '-error');
+
+            // Basic HTML5 validity check
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                errEl.style.display = 'block';
+                return;
+            }
+            errEl.style.display = 'none';
+            form.style.display = 'none';
+            document.getElementById('success-' + type).classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

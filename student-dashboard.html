@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Komodo Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                    <a href="games.html" class="nav_link">Games</a>
+                    <a href="donations.html" class="nav_link">Donations</a>
+                </li>
+            </ul>
+            <a href="index.html" class="button" title="Log out of your student account" style="font-size:14px; padding:6px 16px;">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Dashboard Layout -->
+    <div class="dash-body">
+
+        <!-- Sidebar -->
+        <aside class="dash-sidebar">
+            <div class="sidebar-title">Student Portal</div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="showPanel('overview', this)" title="Go to your overview dashboard">
+                    <i class="uil uil-chart-bar"></i> My Overview
+                </a>
+                <a href="#" onclick="showPanel('programs', this)" title="View your enrolled programs">
+                    <i class="uil uil-book-open"></i> My Programs
+                </a>
+                <a href="#" onclick="showPanel('activities', this)" title="View your activities">
+                    <i class="uil uil-check-circle"></i> Activities
+                </a>
+                <a href="#" onclick="showPanel('report', this)" title="Submit a new wildlife report">
+                    <i class="uil uil-upload"></i> Submit Report
+                </a>
+                <a href="#" onclick="showPanel('canvas', this)" title="View your creative canvas achievements">
+                    <i class="uil uil-image"></i> Creative Canvas
+                </a>
+                <a href="#" onclick="showPanel('messages', this)" title="View your messages from teachers">
+                    <i class="uil uil-envelope"></i> Messages
+                    <span class="sidebar-badge">2</span>
+                </a>
+                <a href="#" onclick="showPanel('profile', this)" title="Manage your profile settings">
+                    <i class="uil uil-user-circle"></i> My Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-security">
+                🔒 Your data is private and never shared publicly. Student profiles are not visible outside of the Komodo Hub platform.
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dash-main">
+
+            <div class="dash-header-bar">
+                <div>
+                    <h2>Welcome back, D.W.A.Y 👋</h2>
+                    <p class="dash-welcome">Year 9 Conservation — Class 9A &nbsp;|&nbsp; Last login: Today at 09:14</p>
+                </div>
+                <div class="access-code-box" title="This is the access code used to join your class">
+                    Access code: <strong>KH-STU-2024-X7Y9</strong>
+                </div>
+            </div>
+
+            <!--OVERVIEW  -->
+            <div class="dash-panel active" id="panel-overview">
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Programs Enrolled</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">5/8</div>
+                        <div class="stat-label">Activities Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📤</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Reports Submitted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎨</div>
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Canvas Items</div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3><i class="uil uil-info-circle"></i> Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="act-icon">📤</div>
+                            <div class="act-info">
+                                <div class="act-title">Submitted sighting report: Tiger tracks in Kerinci</div>
+                                <div class="act-sub">2 days ago — Status: Pending Review</div>
+                            </div>
+                            <span class="status-pill pending">Pending</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">✅</div>
+                            <div class="act-info">
+                                <div class="act-title">Completed Activity: Habitat Mapping Exercise</div>
+                                <div class="act-sub">4 days ago — Score: 88%</div>
+                            </div>
+                            <span class="status-pill published">Complete</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">✉️</div>
+                            <div class="act-info">
+                                <div class="act-title">New message from Ms. Hartini</div>
+                                <div class="act-sub">Yesterday — Unread</div>
+                            </div>
+                            <span class="status-pill pending">Unread</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">🎨</div>
+                            <div class="act-info">
+                                <div class="act-title">Canvas milestone unlocked: First Report!</div>
+                                <div class="act-sub">5 days ago</div>
+                            </div>
+                            <span class="status-pill published">Earned</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY PROGRAMS  -->
+            <div class="dash-panel" id="panel-programs">
+                <div class="dash-card">
+                    <h3><i class="uil uil-book-open"></i> My Enrolled Programs</h3>
+
+                    <div class="prog-item">
+                        <div class="prog-label">
+                            <span>🐯 Sumatran Wildlife Conservation — Module 3 of 6</span>
+                            <span>50%</span>
+                        </div>
+                        <div class="prog-bar"><div class="prog-fill" style="width:50%;"></div></div>
+                        <p style="font-size:12px; color:#777; margin-top:6px;">Next: Forest Fragmentation and Tiger Territory — due 10 April 2026</p>
+                    </div>
+
+                    <div class="prog-item" style="margin-top:20px;">
+                        <div class="prog-label">
+                            <span>🌊 Coastal Ecosystem Awareness — Module 5 of 5</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="prog-bar"><div class="prog-fill" style="width:100%;"></div></div>
+                        <p style="font-size:12px; color:#777; margin-top:6px;">✅ Completed — Certificate available in your Creative Canvas</p>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3><i class="uil uil-search"></i> Browse Available Programs</h3>
+                    <p style="font-size:14px; color:#555; margin-bottom:16px;">Your teacher can enrol you in additional programs. Contact Ms. Hartini to request access to:</p>
+                    <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+                        <li style="padding:12px 16px; background:var(--cream); border-radius:8px; font-size:14px; color:#333;">🦏 Javan Rhinoceros Recovery Programme <span style="float:right; color:#777; font-size:12px;">Requires teacher enrolment</span></li>
+                        <li style="padding:12px 16px; background:var(--cream); border-radius:8px; font-size:14px; color:#333;">🕊️ Bird Species of Bali — Field Study <span style="float:right; color:#777; font-size:12px;">Requires teacher enrolment</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ACTIVITIES  -->
+            <div class="dash-panel" id="panel-activities">
+                <div class="dash-card">
+                    <h3><i class="uil uil-list-ul"></i> My Activities</h3>
+
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="act-icon">✅</div>
+                            <div class="act-info">
+                                <div class="act-title">Introduction to Endangered Species</div>
+                                <div class="act-sub">Completed 12 Feb 2026 — Score: 92%</div>
+                            </div>
+                            <span class="status-pill published">Complete</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">✅</div>
+                            <div class="act-info">
+                                <div class="act-title">Habitat Types in Indonesia</div>
+                                <div class="act-sub">Completed 19 Feb 2026 — Score: 85%</div>
+                            </div>
+                            <span class="status-pill published">Complete</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">✅</div>
+                            <div class="act-info">
+                                <div class="act-title">Threats to Wildlife: Deforestation</div>
+                                <div class="act-sub">Completed 26 Feb 2026 — Score: 78%</div>
+                            </div>
+                            <span class="status-pill published">Complete</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">✅</div>
+                            <div class="act-info">
+                                <div class="act-title">Conservation Strategies Worldwide</div>
+                                <div class="act-sub">Completed 5 Mar 2026 — Score: 88%</div>
+                            </div>
+                            <span class="status-pill published">Complete</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">✅</div>
+                            <div class="act-info">
+                                <div class="act-title">Habitat Mapping Exercise</div>
+                                <div class="act-sub">Completed 15 Mar 2026 — Score: 88%</div>
+                            </div>
+                            <span class="status-pill published">Complete</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">🔄</div>
+                            <div class="act-info">
+                                <div class="act-title">Forest Fragmentation and Tiger Territory</div>
+                                <div class="act-sub">In Progress — Due 10 April 2026</div>
+                                <div class="prog-bar" style="margin-top:8px;"><div class="prog-fill" style="width:40%;"></div></div>
+                            </div>
+                            <span class="status-pill pending">In Progress</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">⏳</div>
+                            <div class="act-info">
+                                <div class="act-title">Wildlife Sighting Report Writing</div>
+                                <div class="act-sub">Pending — Due 17 April 2026</div>
+                            </div>
+                            <span class="status-pill" style="background:#f0f0f0; color:#777;">Pending</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon">⏳</div>
+                            <div class="act-info">
+                                <div class="act-title">Community Conservation Research Essay</div>
+                                <div class="act-sub">Pending — Due 24 April 2026</div>
+                            </div>
+                            <span class="status-pill" style="background:#f0f0f0; color:#777;">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBMIT REPORT -->
+            <div class="dash-panel" id="panel-report">
+                <div class="dash-card">
+                    <h3><i class="uil uil-upload"></i> Submit a Wildlife Report (US10)</h3>
+
+                    <div class="warning-notice">
+                        ⏳ Pending Review Notice: All content you upload is reviewed by your teacher before it is considered for the Komodo Hub library. Reports will not be published without explicit approval. Your name will never appear publicly.
+                    </div>
+
+                    <div style="margin-top:20px;"></div>
+
+                    <div class="upload-area" onclick="document.getElementById('fileUpload').click()" title="Click to select a file, or drag and drop a file here" id="uploadArea">
+                        <div class="upload-icon">📎</div>
+                        <p>Click to select a file, or drag and drop here</p>
+                        <p class="upload-hint">Accepted: PDF, DOCX, JPG, PNG — Max 10MB</p>
+                        <input type="file" id="fileUpload" style="display:none" accept=".pdf,.docx,.jpg,.jpeg,.png" onchange="fileSelected(this)">
+                    </div>
+                    <p id="fileNameDisplay" style="font-size:13px; color:var(--green-dark); margin-bottom:16px;"></p>
+
+                    <form id="reportForm" onsubmit="submitReport(event)">
+                        <div class="form-group">
+                            <label for="rpt-species">Species Observed *</label>
+                            <select id="rpt-species" required title="Select the species you observed">
+                                <option value="">Select a species...</option>
+                                <option>Sumatran Tiger</option>
+                                <option>Javan Rhinoceros</option>
+                                <option>Bali Myna</option>
+                                <option>Javan Hawk-Eagle</option>
+                                <option>Tarsier</option>
+                                <option>Celebes Crested Macaque</option>
+                                <option>Other / Unknown</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rpt-location">Location *</label>
+                            <input type="text" id="rpt-location" placeholder="e.g. Kerinci Seblat National Park, Sumatra" required title="Describe where the sighting or observation took place">
+                        </div>
+                        <div class="form-group">
+                            <label for="rpt-desc">Description *</label>
+                            <textarea id="rpt-desc" placeholder="Describe what you observed — date, time, weather conditions, behaviour, number of animals, etc." required title="Provide a detailed description of your observation"></textarea>
+                        </div>
+                        <p id="rpt-error" style="color:#b91c1c; font-size:13px; display:none;">Please fill in all required fields before submitting.</p>
+                        <button type="submit" class="btn-primary" title="Submit your report for teacher review">Submit for Review</button>
+                    </form>
+
+                    <div id="rpt-success" style="display:none; margin-top:20px;" class="privacy-notice">
+                        ✅ Your report has been submitted and is awaiting teacher review. You will be notified when it has been assessed.
+                    </div>
+                </div>
+            </div>
+
+            <!--  CREATIVE CANVAS -->
+            <div class="dash-panel" id="panel-canvas">
+                <div class="dash-card">
+                    <h3><i class="uil uil-image"></i> Creative Canvas (US17)</h3>
+                    <p style="font-size:14px; color:#555; margin-bottom:20px;">Your canvas showcases your achievements, completed activities, and awarded badges. Add creative entries to personalise your space.</p>
+
+                    <div class="canvas-grid">
+                        <div class="canvas-tile filled" title="First Report badge — awarded for submitting your first wildlife report">
+                            <div class="tile-icon">📤</div>
+                            First Report!
+                        </div>
+                        <div class="canvas-tile filled" title="5 Activities Complete badge">
+                            <div class="tile-icon">⭐</div>
+                            5 Activities!
+                        </div>
+                        <div class="canvas-tile filled" title="Coastal Ecosystem programme certificate">
+                            <div class="tile-icon">🌊</div>
+                            Programme Complete
+                        </div>
+                        <div class="canvas-tile filled" title="Top Score badge for scoring above 90%">
+                            <div class="tile-icon">🏆</div>
+                            Top Score
+                        </div>
+                        <div class="canvas-tile empty" title="Add a custom drawing or note to your canvas" onclick="addCanvasTile(this)">+</div>
+                        <div class="canvas-tile empty" title="Add a custom drawing or note to your canvas" onclick="addCanvasTile(this)">+</div>
+                        <div class="canvas-tile empty" title="Add a custom drawing or note to your canvas" onclick="addCanvasTile(this)">+</div>
+                        <div class="canvas-tile empty" title="Add a custom drawing or note to your canvas" onclick="addCanvasTile(this)">+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!--  MESSAGES -->
+            <div class="dash-panel" id="panel-messages">
+                <div class="dash-card">
+                    <h3><i class="uil uil-envelope"></i> Messages (US11)</h3>
+
+                    <div class="privacy-notice">
+                        🔒 Internal communications only. Messages are only visible to you, your teacher and Komodo Hub staff. They are not visible to parents or the public.
+                    </div>
+
+                    <div class="msg-list" style="margin-top:16px;">
+                        <div class="msg-item unread">
+                            <div class="msg-meta">From: Ms. Hartini (Teacher) — Yesterday at 14:32 — <strong>Unread</strong></div>
+                            <div class="msg-subject">Feedback on your Habitat Mapping Activity</div>
+                            <div class="msg-preview">Great work on the habitat mapping exercise, D.W.A.Y! Your identification of the buffer zone boundaries was particularly well done. For your next submission, try to include...</div>
+                        </div>
+                        <div class="msg-item unread">
+                            <div class="msg-meta">From: Ms. Hartini (Teacher) — 3 days ago at 09:15 — <strong>Unread</strong></div>
+                            <div class="msg-subject">Reminder: Tiger Territory Report Due Soon</div>
+                            <div class="msg-preview">Just a reminder that your Forest Fragmentation and Tiger Territory activity is due on 10 April. Please make sure you include at least two peer-reviewed sources...</div>
+                        </div>
+                        <div class="msg-item">
+                            <div class="msg-meta">From: Ms. Hartini (Teacher) — 1 week ago</div>
+                            <div class="msg-subject">Welcome to Year 9 Conservation!</div>
+                            <div class="msg-preview">Welcome to the Komodo Hub student portal! I'm excited to work with you this term on our Indonesian species conservation programme...</div>
+                        </div>
+                    </div>
+
+                    <div class="compose-box">
+                        <h4>✏️ Reply to Teacher</h4>
+                        <div class="form-group">
+                            <label for="msg-to">To</label>
+                            <select id="msg-to" title="Select the teacher you want to message">
+                                <option>Ms. Hartini (Class 9A Teacher)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="msg-subject">Subject</label>
+                            <input type="text" id="msg-subject" placeholder="Message subject..." title="Enter the subject of your message">
+                        </div>
+                        <div class="form-group">
+                            <label for="msg-body">Message</label>
+                            <textarea id="msg-body" placeholder="Type your message here..." title="Write your message to the teacher"></textarea>
+                        </div>
+                        <button class="btn-primary" onclick="sendMessage()" title="Send this message to your teacher">Send Message</button>
+                        <p id="msg-sent" style="display:none; margin-top:10px; color:var(--green-dark); font-size:13px;">✅ Message sent successfully.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!--MY PROFILE-->
+            <div class="dash-panel" id="panel-profile">
+                <div class="dash-card">
+                    <h3><i class="uil uil-user-circle"></i> My Profile (US8)</h3>
+
+                    <div class="privacy-notice">
+                        🔒 Your profile is private and not visible to parents, the public, or other students. Only your teacher and Komodo Hub admin can view your account details.
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <p style="font-size:14px; font-weight:600; color:#333; margin-bottom:12px;">Choose Your Avatar</p>
+                        <div class="avatar-grid">
+                            <div class="avatar-option selected" title="Tiger avatar" onclick="selectAvatar(this)">🐯</div>
+                            <div class="avatar-option" title="Rhinoceros avatar" onclick="selectAvatar(this)">🦏</div>
+                            <div class="avatar-option" title="Eagle avatar" onclick="selectAvatar(this)">🦅</div>
+                            <div class="avatar-option" title="Dove avatar" onclick="selectAvatar(this)">🕊️</div>
+                            <div class="avatar-option" title="Monkey avatar" onclick="selectAvatar(this)">🐒</div>
+                            <div class="avatar-option" title="Leaf avatar (nature-themed)" onclick="selectAvatar(this)">🌿</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <p style="font-size:14px; font-weight:600; color:#333; margin-bottom:12px;">Dashboard Colour Scheme</p>
+                        <div class="colour-picker">
+                            <div class="colour-swatch selected" style="background:var(--green-dark);" title="Dark green colour scheme" onclick="selectColour(this)"></div>
+                            <div class="colour-swatch" style="background:var(--orange);" title="Orange colour scheme" onclick="selectColour(this)"></div>
+                            <div class="colour-swatch" style="background:var(--brown);" title="Earth brown colour scheme" onclick="selectColour(this)"></div>
+                            <div class="colour-swatch" style="background:#1a5276;" title="Ocean blue colour scheme" onclick="selectColour(this)"></div>
+                            <div class="colour-swatch" style="background:#6c3483;" title="Purple colour scheme" onclick="selectColour(this)"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:24px;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Student Display Name</label>
+                                <input type="text" value="D.W.A.Y" title="Your display name (first name + last initial only)">
+                            </div>
+                            <div class="form-group">
+                                <label>Class</label>
+                                <input type="text" value="Year 9 Conservation (Class 9A)" disabled title="Your assigned class — contact your teacher to change">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>School</label>
+                            <input type="text" value="SMA Negeri 3 Jakarta" disabled title="Your registered school — cannot be changed here">
+                        </div>
+                        <button class="btn-primary" onclick="saveProfile()" title="Save your profile changes">Save Profile Changes</button>
+                        <p id="profile-saved" style="display:none; margin-top:10px; font-size:13px; color:var(--green-dark);">✅ Profile saved successfully.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function showPanel(name, link) {
+            event.preventDefault();
+            document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            link.classList.add('active');
+        }
+
+        function fileSelected(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById('fileNameDisplay').textContent = '📎 Selected: ' + input.files[0].name;
+            }
+        }
+
+        // Drag and drop for upload area
+        const uploadArea = document.getElementById('uploadArea');
+        if (uploadArea) {
+            uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.style.background = '#e8f5e9'; });
+            uploadArea.addEventListener('dragleave', () => { uploadArea.style.background = ''; });
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.background = '';
+                const files = e.dataTransfer.files;
+                if (files.length) {
+                    document.getElementById('fileNameDisplay').textContent = '📎 Selected: ' + files[0].name;
+                }
+            });
+        }
+
+        function submitReport(e) {
+            e.preventDefault();
+            const sp = document.getElementById('rpt-species').value;
+            const loc = document.getElementById('rpt-location').value.trim();
+            const desc = document.getElementById('rpt-desc').value.trim();
+            const err = document.getElementById('rpt-error');
+            if (!sp || !loc || !desc) { err.style.display = 'block'; return; }
+            err.style.display = 'none';
+            document.getElementById('reportForm').style.display = 'none';
+            document.getElementById('rpt-success').style.display = 'block';
+        }
+
+        function addCanvasTile(tile) {
+            const text = prompt('Enter a title for your canvas tile:');
+            if (text && text.trim()) {
+                tile.classList.remove('empty');
+                tile.classList.add('filled');
+                tile.innerHTML = '<div class="tile-icon">✏️</div>' + text.trim();
+                tile.onclick = null;
+            }
+        }
+
+        function sendMessage() {
+            const subj = document.getElementById('msg-subject').value.trim();
+            const body = document.getElementById('msg-body').value.trim();
+            if (!subj || !body) { alert('Please enter a subject and message before sending.'); return; }
+            document.getElementById('msg-sent').style.display = 'block';
+            document.getElementById('msg-subject').value = '';
+            document.getElementById('msg-body').value = '';
+        }
+
+        function selectAvatar(el) {
+            document.querySelectorAll('.avatar-option').forEach(a => a.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function selectColour(el) {
+            document.querySelectorAll('.colour-swatch').forEach(s => s.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function saveProfile() {
+            document.getElementById('profile-saved').style.display = 'block';
+            setTimeout(() => { document.getElementById('profile-saved').style.display = 'none'; }, 3000);
+        }
+    </script>
+</body>
+</html>

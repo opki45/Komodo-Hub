@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komodo Hub - Conservation Education</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav_logo">Komodo Hub</a>
+            <ul class="nav_items">
+                <li class="nav_item">
+                    <a href="index.html" class="nav_link active">Home</a>
+                    <a href="knowledge-base.html" class="nav_link">Knowledge Base</a>
+                    <a href="library.html" class="nav_link">Library</a>
+                    <a href="games.html" class="nav_link">Games</a>
+                    <a href="donations.html" class="nav_link">Donations</a>
+                    <a href="register.html" class="nav_link">Register</a>
+                </li>
+            </ul>
+            <button class="button" id="form-open" title="Log in to your student or staff account">Login</button>
+        </nav>
+    </header>
+
+    <!-- Home Section (modal host) -->
+    <section class="home">
+        <div class="form_container">
+            <i class="uil uil-times form_close" title="Close login panel"></i>
+
+            <!-- student/staff login selector -->
+            <div class="form student_staff_form">
+                <form action="#">
+                    <h2>Select One</h2>
+                    <button class="button" id="student-login" title="Log in as a student">Student Login</button>
+                    <button class="button" id="staff-login" title="Log in as a teacher or admin">Staff Login</button>
+                    <div class="login_signup">
+                        Don't have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- login form -->
+            <div class="form login_form">
+                <form action="#">
+                    <h2>Login</h2>
+                    <div class="input_box">
+                        <input type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+                    <div class="input_box">
+                        <input type="password" placeholder="Enter your password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="option_field">
+                        <span class="checkbox">
+                            <input type="checkbox" id="check">
+                            <label for="check">Remember me</label>
+                        </span>
+                        <a href="#" class="forgot_pw">Forgot Password?</a>
+                    </div>
+                    <button class="button">Login Now</button>
+                    <div class="login_signup">
+                        Don't have an account? <a href="#" class="signup-link">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Signup form -->
+            <div class="form signup_form">
+                <form action="#" id="signup-form">
+                    <h2>Sign Up</h2>
+                    
+                    <div class="input_box">
+                        <input id="signup-name" type="text" placeholder="Enter your full name" required />
+                        <i class="uil uil-user user"></i>
+                    </div>
+                    
+                    <div class="input_box">
+                        <input id="signup-email" type="email" placeholder="Enter your email" required />
+                        <i class="uil uil-envelope-alt email"></i>
+                    </div>
+
+                    <div style="margin-top: 16px">
+                        <label for="signup-role" style="display:block; margin-bottom:6px; font-weight:600; color:#555; font-size:12px">
+                            Select your role
+                        </label>
+                        <select id="signup-role" 
+                            style="width:100%; padding:8px 10px; border:1.5px solid #aaa; border-radius:6px; font-size:14px; font-family:'Poppins', sans-serif; outline:none; background-color:#fff;">
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+
+                    </div>
+
+                    <div class="input_box" id="access-code-row" style="display:block;">
+                        <input id="signup-access-code" type="text" placeholder="Enter your access code" />
+                        <i class="uil uil-key-skeleton skeleton"></i>
+                    </div>
+
+                    <div class="input_box">
+                        <input id="signup-password" type="password" placeholder="Create password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+                    <div class="input_box">
+                        <input id="signup-confirm-password" type="password" placeholder="Confirm password" required />
+                        <i class="uil uil-lock password"></i>
+                        <i class="uil uil-eye-slash pw_hide" title="Show/hide password"></i>
+                    </div>
+
+                    <button class="button" type="submit">Sign Up Now</button>
+
+                    <div class="login_signup">
+                        Already have an account? <a href="#" class="login-link">Login</a>
+                    </div>
+
+                    <div class="login_signup" style="margin-top:10px;">
+                        <a href="register.html">Register your school or community</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Hero video -->
+        <div class="video">
+            <video src="animalvideo.mp4" autoplay loop muted></video>
+            <p>Discover the world <br> of endangered animals</p>
+            <a href="knowledge-base.html" class="btn">Explore Species</a>
+        </div>
+
+        <div class="home_text">
+            <h1>Welcome to Komodo Hub</h1>
+            <h3>Nature needs your help, and it can't wait. Learn how you can make a difference today.</h3>
+            <p>Discover key facts about endangered animals — from the foods they eat to the threats they face in the wild —
+               and find out how we can protect endangered species with global wildlife conservation work.
+               You can also download our full species register document.</p>
+        </div>
+    </section>
+
+    <!-- Featured Endangered Species -->
+    <section class="featured-section">
+        <div style="max-width:1100px; margin:0 auto; padding:0 20px;">
+            <h2 class="section-title text-center">Featured Endangered Species</h2>
+            <p class="section-subtitle text-center">Three of Indonesia's most critically endangered animals — learn their stories and what threatens their survival.</p>
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <span class="icon">🐯</span>
+                    <h3>Sumatran Tiger</h3>
+                    <div class="sci">Panthera tigris sumatrae</div>
+                    <span class="status-badge status-critical">Critically Endangered</span>
+                    <p style="margin-top:10px;">Only around 400 remain in the tropical forests of Sumatra. Poaching and deforestation are the primary threats to their survival.</p>
+                </div>
+                <div class="featured-card">
+                    <span class="icon">🦏</span>
+                    <h3>Javan Rhinoceros</h3>
+                    <div class="sci">Rhinoceros sondaicus</div>
+                    <span class="status-badge status-critical">Critically Endangered</span>
+                    <p style="margin-top:10px;">One of the rarest large mammals on Earth with only ~75 individuals left, confined to Ujung Kulon National Park in Java.</p>
+                </div>
+                <div class="featured-card">
+                    <span class="icon">🕊️</span>
+                    <h3>Bali Myna</h3>
+                    <div class="sci">Leucopsar rothschildi</div>
+                    <span class="status-badge status-critical">Critically Endangered</span>
+                    <p style="margin-top:10px;">Fewer than 100 remain in the wild in Bali. Illegal trapping for the cage-bird trade has devastated this stunning white bird.</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="knowledge-base.html" class="btn-primary" title="View all species in the knowledge base">View Full Knowledge Base &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animal Types -->
+    <section class="animal_types">
+        <h1>Animal Types</h1>
+        <div class="img_container">
+            <div class="img-slider">
+                <a href="knowledge-base.html">
+                    <img src="pangolin img.jfif" alt="Pangolin - Mammals">
+                </a>
+                <div class="img_description">Mammals</div>
+            </div>
+            <div class="img-slider">
+                <a href="knowledge-base.html">
+                    <img src="Komodo img.jfif" alt="Komodo Dragon - Reptiles">
+                </a>
+                <div class="img_description">Reptiles</div>
+            </div>
+            <div class="img-slider">
+                <a href="knowledge-base.html">
+                    <img src="bird imgg.jfif" alt="Bird - Birds">
+                </a>
+                <div class="img_description">Birds</div>
+            </div>
+            <div class="img-slider">
+                <a href="knowledge-base.html">
+                    <img src="amphibians.jfif" alt="Amphibian">
+                </a>
+                <div class="img_description">Amphibians</div>
+            </div>
+            <div class="img-slider">
+                <a href="knowledge-base.html">
+                    <img src="fish.jfif" alt="Fish">
+                </a>
+                <div class="img_description">Fish</div>
+            </div>
+            <div class="img-slider">
+                <a href="knowledge-base.html">
+                    <img src="invertebrates.jfif" alt="Invertebrates">
+                </a>
+                <div class="img_description">Invertebrates</div>
+            </div>
+        </div>
+
+        <div class="text-center" style="margin-bottom: 30px;">
+            <a href="knowledge-base.html" style="display:inline-block; padding:10px 20px;" class="btn-primary" title="View all species in the knowledge base">View Full Knowledge Base &rarr;</a>
+        </div>
+        
+    </section>
+
+    <footer>
+        <div class="row">
+            <div class="col">
+                <h3>Komodo Hub</h3>
+                <p>Discover the world of endangered animals and learn how you can make a difference today.</p>
+            </div>
+            <div class="col">
+                <h3>Office <div class="underline"><span></span></div></h3>
+                <p>123 Wildlife Street, Conservation City</p>
+                <p>Indonesia</p>
+                <p class="email-id">aavijnssg@gmail.com</p>
+                <h4>+447778753627</h4>
+            </div>
+            <div class="col">
+                <h3>Links <div class="underline"><span></span></div></h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="knowledge-base.html">Knowledge Base</a></li>
+                    <li><a href="library.html">Library</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h3>Newsletter <div class="underline"><span></span></div></h3>
+                <form>
+                    <i class="uil uil-envelope-alt email"></i>
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit"><i class="uil uil-arrow-right"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="#"><i class="uil uil-facebook-f"></i></a>
+                    <a href="#"><i class="uil uil-twitter"></i></a>
+                    <a href="#"><i class="uil uil-instagram"></i></a>
+                    <a href="#"><i class="uil uil-linkedin-alt"></i></a>
+                </div>
+                <p>Subscribe to our newsletter for updates on endangered animals.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright 2026 - Komodo Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
